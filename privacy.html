@@ -461,7 +461,7 @@
       <img src="assets/icons/notifyos.png" alt="NotifyOS icon">
       <div>
         <h2>NotifyOS — Privacy Policy</h2>
-        <p class="meta">Package <code>com.beydemirtechnology.notifyos</code> &middot; Last updated: October 31, 2026</p>
+        <p class="meta">Package <code>com.beydemirtechnology.notifyos</code> &middot; Last updated: November 8, 2026</p>
       </div>
     </div>
 
@@ -474,12 +474,13 @@
     <h3>What is stored on your device</h3>
     <p>To do its job (managing your notifications with rules you create), NotifyOS stores the following <strong>locally, in the app's private storage</strong>:</p>
     <ul>
-      <li>Captured notifications (an archive you control — searchable, deletable)</li>
+      <li>Captured notifications (an archive you control — searchable, deletable). For messages, this includes whether the message came from a one-to-one or a group chat, and the group's name, as the messaging app reports them in the notification itself</li>
       <li>The rules, groups, tags, and templates you create</li>
       <li>Vibration patterns you record or customize</li>
-      <li>App usage statistics derived from notifications (e.g. how many were silenced) — used only to show you your own stats and, if enabled, to learn which notifications you tend to act on</li>
+      <li>App usage statistics derived from notifications (e.g. how many were silenced) — used only to show you your own stats and, if enabled, to learn which notifications you tend to act on. If <em>Importance score</em> is turned on (Settings › Smart Features), notifications collected into a digest also keep that score, used only to show the most important ones first</li>
+      <li>A history of interruptions: the times NotifyOS was not running and the cause Android recorded (for example, the system stopped the app to save battery). Only times and causes are kept, never notification content, and only the most recent 20</li>
       <li>Your app settings and preferences</li>
-      <li>A backup file, only if and when you explicitly export one to a location you choose</li>
+      <li>A backup file, only if and when you explicitly export one to a location you choose. You can protect it with a password; it is then encrypted on your device (AES-256) before it is written. The password is never stored or sent anywhere, so a forgotten password cannot be recovered — not by us either. A backup saved without a password can be read by anyone who has the file</li>
     </ul>
     <p>None of this data is transmitted anywhere. It stays on your device.</p>
 
@@ -492,10 +493,47 @@
 
     <h3>Notification access</h3>
     <p>NotifyOS requires Notification Access (a standard Android permission) to read and act on your notifications according to the rules you set up. This permission is what lets any notification-management app function; it is not used for anything beyond the rule engine you configure yourself.</p>
+    <p>NotifyOS does not read your contacts. Telling one-to-one chats apart from group chats uses only what the messaging app puts in the notification.</p>
+
+    <h3>Permissions</h3>
+    <p>Every permission below is used only on your device. None of them gives NotifyOS a way to send data anywhere — the app has no <code>INTERNET</code> permission.</p>
+
+    <h4>Needed for the app to work</h4>
+    <table>
+      <tr><th>Permission</th><th>What it is used for</th></tr>
+      <tr><td>Notification access</td><td>Reading your notifications and applying your rules to them (see above). You grant it in Android Settings.</td></tr>
+      <tr><td>Show notifications (<code>POST_NOTIFICATIONS</code>)</td><td>Showing NotifyOS's own notifications: custom alerts, alarms, reminders, digests, and warnings when the app was stopped.</td></tr>
+      <tr><td>Vibration (<code>VIBRATE</code>)</td><td>Playing the vibration patterns you choose or record.</td></tr>
+      <tr><td>Foreground service, media playback</td><td>Keeping the sound of the "Alarm" action playing until you stop it.</td></tr>
+      <tr><td>Exact alarms (<code>SCHEDULE_EXACT_ALARM</code>)</td><td>Bringing back snoozed notifications, reminders and digests at the exact time. You grant it in Android Settings; without it these times are approximate.</td></tr>
+      <tr><td>Run at startup (<code>RECEIVE_BOOT_COMPLETED</code>)</td><td>Restoring scheduled snoozes, reminders and digests after the phone restarts.</td></tr>
+      <tr><td>Keep awake (<code>WAKE_LOCK</code>)</td><td>Added by Android's background-work library so scheduled tasks (digests, health check, archive cleanup) can finish.</td></tr>
+      <tr><td>Google Play billing and licence check</td><td>Checking that you bought the app (see <em>Purchases</em> above).</td></tr>
+    </table>
+
+    <h4>Only if you use the related feature</h4>
+    <table>
+      <tr><th>Permission</th><th>What it is used for</th></tr>
+      <tr><td>Battery optimization exemption</td><td>Only to show Android's own dialog asking to let NotifyOS run in the background, when you tap the button for it.</td></tr>
+      <tr><td>Do Not Disturb access</td><td>Letting a custom alert you set up break through Do Not Disturb. You grant it in Android Settings.</td></tr>
+      <tr><td>Biometrics (<code>USE_BIOMETRIC</code>)</td><td>App lock with fingerprint or face. Android checks it and only tells NotifyOS whether it succeeded; NotifyOS never receives your biometric data.</td></tr>
+      <tr><td>Wi-Fi state, network state, location, nearby Wi-Fi devices</td><td>The "Wi-Fi network" condition: reading the name of the network you are connected to. Android requires location permission to reveal Wi-Fi network names. Network state only tells whether you are connected; it does not allow internet access.</td></tr>
+      <tr><td>Approximate location</td><td>The "location" condition: comparing your approximate position with an area you saved in a rule. NotifyOS uses Android's low-power network location only — no GPS, no Google Play Services — and does not keep a record of where you have been.</td></tr>
+      <tr><td>Bluetooth (<code>BLUETOOTH_CONNECT</code>)</td><td>The "Bluetooth device" condition: noticing when a device you chose (for example your car) connects.</td></tr>
+      <tr><td>Calendar (<code>READ_CALENDAR</code>)</td><td>The "busy in calendar" condition: reading only whether an event marked as busy is happening now, and the calendar names so you can pick which ones count. Event titles, attendees and places are never read.</td></tr>
+      <tr><td>Usage access</td><td>Optional, to make deleted-message detection more accurate: checking whether the messaging app was on screen just before a message disappeared, so a message you simply read is not marked as deleted. You grant it in Android Settings.</td></tr>
+    </table>
+    <p>Location, Bluetooth and calendar permissions are requested only when you add a rule condition that needs them, and you can refuse them; the rest of the app keeps working. You can revoke any permission at any time in Android Settings.</p>
+
+    <h4>Not requested</h4>
+    <p>NotifyOS does not request internet access, contacts, SMS, phone calls, microphone, camera, background location, or an accessibility service, and it removes the advertising ID permission that libraries could otherwise add.</p>
+
+    <h3>Detecting when the app was stopped</h3>
+    <p>Android or the phone maker can stop NotifyOS in the background, and your rules then stop working without warning. To tell you when this happened and why, NotifyOS reads Android's own record of why its process ended and checks whether its battery use is set to "Restricted". Both are read on your device, need no extra permission, and concern only NotifyOS itself — not other apps. The result is kept in the interruption history described above.</p>
 
     <h3>How to delete your data</h3>
     <ul>
-      <li><strong>From inside the app:</strong> Settings lets you clear your notification archive, clear learned interaction data, clear trace/rule-log history, and clear media, individually or all at once.</li>
+      <li><strong>From inside the app:</strong> Settings lets you clear your notification archive, clear learned interaction data, clear trace/rule-log history, and clear media, individually or all at once. The interruption history can be cleared under Settings › Access &amp; Permissions.</li>
       <li><strong>By uninstalling:</strong> Removing NotifyOS deletes all of its local data immediately — there is nothing left on any server to separately delete, because nothing was ever sent to one.</li>
     </ul>
 
@@ -757,7 +795,7 @@
 
     <h3>5. Purchases</h3>
     <p>Sentinel is a paid app with no in-app purchases, subscriptions or ads. The purchase is handled entirely by Google Play under Google's own privacy policy (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>); we do not receive your payment details.</p>
-    <p>To confirm that your copy was bought, the App asks the Google Play Store app on your phone (at most once a week). Google Play performs this licence check under the same Google policy. The App itself sends nothing, still has no network permission, and we never receive the result. If Google Play cannot be reached or reports an error, the App keeps working.</p>
+    <p>To confirm that your copy was bought, the App asks the Google Play Store app on your phone (at most once a week). Google Play performs this licence check under the same Google policy. The App itself sends nothing, still has no network permission, and we never receive the result. If Google Play cannot be reached or reports an error, the App keeps working. Only if Google Play confirms that the copy is not licensed (for example after a refund) does the App show a licence notice instead of opening; your data stays on the phone.</p>
 
     <h3>6. Data sharing and sale</h3>
     <p><strong>No one.</strong> We do not collect, share or sell any data from Sentinel.</p>
