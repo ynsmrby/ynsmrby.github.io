@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policies — Beydemir Technology</title>
-<meta name="description" content="Privacy policies for Beydemir Technology's Android apps: Odak, NotifyOS, Dead Code, Ring Rider and Sentinel.">
+<meta name="description" content="Privacy policies for Beydemir Technology's Android apps: Odak, NotifyOS, Dead Code, Ring Rider, Sentinel and Equipora.">
 <meta name="google-site-verification" content="d7MsoSQkdF9Dp04asFFYpNcnyYJlKye6csLSpCcddL4" />
 <link rel="icon" href="assets/logo.png" type="image/png">
 
@@ -111,6 +111,7 @@
       <a href="#deadcode"><img src="assets/icons/deadcode.png" alt="">Dead Code</a>
       <a href="#ringrider"><img src="assets/icons/ringrider.png" alt="">Ring Rider</a>
       <a href="#sentinel"><img src="assets/icons/sentinel.png" alt="">Sentinel</a>
+      <a href="#equipora"><img src="assets/icons/equipora.png" alt="">Equipora</a>
     </div>
     <div class="common">
       <p><strong>Developer:</strong> Beydemir Technology &middot; <strong>Contact:</strong> <a href="mailto:beydemir.technology@gmail.com">beydemir.technology@gmail.com</a></p>
@@ -773,7 +774,7 @@
       <li><strong>Protection sessions:</strong> start and end time, mode and why the session ended</li>
       <li><strong>Battery level at the start and end of a session,</strong> used only for the battery figure on the Statistics screen</li>
       <li><strong>Calibration summary:</strong> a noise level measured from the motion sensor; raw sensor readings are never stored</li>
-      <li><strong>Settings and rules:</strong> your modes and their triggers, schedules, custom mode names, theme and language, the optional contact note shown in Sentinel's notifications, the optional spoken-warning text, the name and file reference of an alarm sound you picked, and the name and address of the one paired Bluetooth device you picked for the Bluetooth trigger</li>
+      <li><strong>Settings and rules:</strong> your modes and their triggers, schedules, custom mode names, theme and language, the optional contact note shown in Sentinel's notifications, the optional spoken-warning text, the name and file reference of an alarm sound you picked, the name and address of the one paired Bluetooth device you picked for the Bluetooth trigger, and the battery capacity you typed in on the Battery &amp; device info screen (used only to estimate battery health). The other values on that screen are read from Android while it is open and are not stored</li>
       <li><strong>PIN verification data:</strong> your PIN itself is never stored, only a salted hash, encrypted with a key held in the Android Keystore</li>
     </ul>
     <p>Sentinel never records photos, audio, location, contacts or device identifiers. This data is excluded from Android cloud backup and device-to-device transfer, and it is never sent to us — we have no way to receive it.</p>
@@ -815,6 +816,89 @@
 
     <h3>10. Contact</h3>
     <p>Questions about this policy or the App: <a href="mailto:beydemir.technology@gmail.com">beydemir.technology@gmail.com</a></p>
+    <a class="top" href="#top">↑ Back to all policies</a>
+  </section>
+
+  <!-- ───────────────────────── EQUIPORA ───────────────────────── -->
+  <section class="policy" id="equipora">
+    <div class="policy-head">
+      <img src="assets/icons/equipora.png" alt="Equipora icon">
+      <div>
+        <h2>Equipora — Privacy Policy</h2>
+        <p class="meta">Package <code>com.beydemirtechnology.equipora</code> &middot; Last updated: November 13, 2026</p>
+      </div>
+    </div>
+
+    <p class="intro">This Privacy Policy explains how Beydemir Technology ("we", "us") handles information in connection with <strong>Equipora</strong> (the "App"), an equipment, calibration and maintenance tracker for Android. The App works fully offline on your phone. Only if you choose to use the optional <strong>Team</strong> feature does it sign you in and sync your records with your team through Google Firebase.</p>
+
+    <h3>Summary</h3>
+    <p>Without the Team feature, everything you enter stays on your phone and nothing is sent to us or anyone else. With the Team feature, your account details and your team's records are stored in Google Firebase (EU — Frankfurt) so that your team members can see them. We never sell data and the App has no ads or analytics.</p>
+
+    <h3>1. Using the App without a team (default)</h3>
+    <p>Equipora stores the data you enter — equipment, calibration, maintenance and custody records, people, locations, photos and documents you attach, and your settings — only in the App's private storage on your device.</p>
+    <ul>
+      <li>No data is sent to us or to any third party, and the App does not connect to any server of ours unless you use the Team feature.</li>
+      <li>The App contains no advertising, analytics, crash-reporting or remote-configuration SDK and collects no location or device identifiers.</li>
+      <li>Reminders (for example "calibration due") are created on the device.</li>
+      <li>Backup and export files (backup, CSV, PDF reports, QR labels) are created only when you ask, and saved or shared where you choose. If you choose a cloud folder, that provider's app may upload the file under its own privacy policy.</li>
+      <li>Android cloud backup is turned off for the App. Uninstalling the App deletes all of its data from the device.</li>
+    </ul>
+
+    <h3>2. The Team feature (optional)</h3>
+    <p>To use the same inventory on several phones you can sign in, create a team or join one with an invite code. Only then does the App process the following, using Google Firebase (Authentication, Cloud Firestore, Cloud Storage, Cloud Functions and App Check) as our service provider:</p>
+    <ul>
+      <li><strong>Account data:</strong> your e-mail address, the name you enter, and — if you sign in with Google — your Google account's name and e-mail address. Firebase Authentication assigns you a user ID. Passwords are handled by Firebase Authentication; we never see them.</li>
+      <li><strong>Team data:</strong> the team name and each member's name, e-mail address and role (owner, admin, member, viewer). Team members can see each other's name and e-mail address.</li>
+      <li><strong>Records:</strong> when you join a team, the records on your phone and your later changes — including who made each change and when — are sent to the team's database (Google Cloud Firestore, EU — Frankfurt, <code>europe-west3</code>). Only members of that team can read them.</li>
+      <li><strong>Photos and documents:</strong> where file sharing is available, photos and documents (for example calibration certificates) attached to team records are stored in Google Cloud Storage in the same region, readable only by the team's members.</li>
+      <li><strong>Information about other people:</strong> if you enter people (name, phone, e-mail) in the App and use a team, that information is shared with your team. You or your organisation are responsible for having a lawful basis to record it (for example under GDPR or KVKK).</li>
+      <li><strong>App integrity:</strong> the App uses Firebase App Check with Google Play Integrity to confirm that requests come from the genuine App. This check does not give us your identity or device identifiers.</li>
+    </ul>
+    <p>All data is encrypted in transit (TLS) and at rest by Google. Firebase processes this data only to provide the service on our behalf. Google's privacy policy: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>; Firebase privacy information: <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a>.</p>
+
+    <h3>3. Purchases</h3>
+    <p>Equipora is free to download. <strong>Equipora Pro</strong> (a one-time purchase that removes the limit on the number of assets) and the optional <strong>Team subscription</strong> (more team seats) are sold through Google Play under Google's privacy policy; we never receive your payment details. The App checks Google Play's signature on your purchases on the device.</p>
+    <p>For a Team subscription, the App sends the Google Play purchase token to our Cloud Function, which verifies it with Google Play and stores the result with your team (the token itself is stored only in hashed form). Google Play notifies the same function when the subscription renews or ends. The Google Play Billing library may send diagnostic information to Google under Google's privacy policy.</p>
+
+    <h3>4. Permissions used</h3>
+    <ul>
+      <li><strong>Camera:</strong> to scan QR labels and take equipment photos, only while you use these features. Camera frames are not stored; only a photo you take is attached to the record.</li>
+      <li><strong>Notifications:</strong> reminders for due calibrations and maintenance.</li>
+      <li><strong>Run at startup, wake lock and foreground service:</strong> used by Android's WorkManager to schedule reminders and, if you use a team, background sync.</li>
+      <li><strong>Internet and network state:</strong> only for the optional Team feature and Google Play purchases.</li>
+      <li><strong>Google Play billing:</strong> to buy Equipora Pro or a Team subscription.</li>
+    </ul>
+    <p>The App does not request location, contacts, microphone or storage permissions. Files you attach are opened through Android's file picker, one file at a time.</p>
+
+    <h3>5. Data sharing and sale</h3>
+    <p>We do not sell personal data and we do not share it with third parties for advertising or any other purpose. Team data is visible only to the members of that team. Google Firebase processes data only as our service provider.</p>
+
+    <h3>6. How long data is kept</h3>
+    <ul>
+      <li><strong>On your phone:</strong> until you delete it in the App or uninstall the App.</li>
+      <li><strong>Account data:</strong> until you delete your account.</li>
+      <li><strong>Team records and files:</strong> for as long as the team exists. When the team owner closes the team, its records, files, invites and subscription mapping are deleted from the server.</li>
+    </ul>
+
+    <h3 id="equipora-delete">7. Deleting your account and data</h3>
+    <p>You can delete your Equipora account and associated data at any time:</p>
+    <ul>
+      <li><strong>In the App:</strong> open <em>More › Team</em>, leave your team (an owner first closes the team or hands over ownership), then tap <em>Delete account</em>. This deletes your sign-in account and your user profile from our servers. Closing a team deletes all of the team's records and files from the server.</li>
+      <li><strong>By e-mail:</strong> if you no longer have the App, write to <a href="mailto:beydemir.technology@gmail.com?subject=Equipora%20account%20deletion">beydemir.technology@gmail.com</a> from the e-mail address of your account with the subject "Equipora account deletion". We delete the account and associated data within 30 days and confirm by e-mail.</li>
+      <li><strong>What may remain:</strong> records you already shared with a team that still exists remain part of that team's shared data, under the control of the team owner; the "changed by" entries on them keep your name. Data on your phone stays until you delete it or uninstall the App. Google Play keeps its own purchase records under Google's policy.</li>
+    </ul>
+
+    <h3>8. Your rights</h3>
+    <p>Depending on where you live (for example under the GDPR or Turkey's KVKK), you may have the right to access, correct, delete or export your personal data and to object to its processing. Most of this you can do directly in the App; for anything else, contact us at the address below. You may also lodge a complaint with your local data protection authority.</p>
+
+    <h3>9. Children's privacy</h3>
+    <p>Equipora is a business tool and is not directed to children. We do not knowingly collect personal information from children under 13 (or the minimum age in your country).</p>
+
+    <h3>10. Changes to this policy</h3>
+    <p>If this policy changes, the "Last updated" date above will change with it. Significant changes affecting the Team feature will also be noted in the App's release notes.</p>
+
+    <h3>11. Contact</h3>
+    <p>Questions about this policy, the App or your data: <a href="mailto:beydemir.technology@gmail.com">beydemir.technology@gmail.com</a></p>
     <a class="top" href="#top">↑ Back to all policies</a>
   </section>
 </main>
