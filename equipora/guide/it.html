@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="it" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guida all’uso di Equipora</title>
+<meta name="description" content="Equipora gestisce attrezzature, tarature, manutenzioni, consegne al personale e il magazzino ricambi in un’unica app Android, anche senza internet. Questa guida">
+<link rel="alternate" hreflang="en" href="en.html"><link rel="alternate" hreflang="tr" href="tr.html"><link rel="alternate" hreflang="de" href="de.html"><link rel="alternate" hreflang="fr" href="fr.html"><link rel="alternate" hreflang="it" href="it.html"><link rel="alternate" hreflang="ru" href="ru.html"><link rel="alternate" hreflang="ar" href="ar.html"><link rel="alternate" hreflang="ko" href="ko.html">
+<link rel="icon" href="../../assets/icons/equipora.png">
+<style>
+:root{--bg:#f5f4f1;--surface:#fff;--text:#1d2326;--muted:#5b6569;--primary:#0f5c69;--border:#e1e0dc;--note:#e7f1f2;--code:#eef0ef}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121617;--surface:#1b2123;--text:#e7ecec;--muted:#9aa6a8;--primary:#6cc5d3;--border:#2c3537;--note:#173036;--code:#242c2e}}
+:root[data-theme="dark"]{--bg:#121617;--surface:#1b2123;--text:#e7ecec;--muted:#9aa6a8;--primary:#6cc5d3;--border:#2c3537;--note:#173036;--code:#242c2e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--primary)}
+header{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5}
+.bar{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar img{width:36px;height:36px;border-radius:9px}
+.bar .name{font-weight:700;font-size:18px;margin-inline-end:auto}
+.bar select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.play{background:var(--primary);color:#fff;text-decoration:none;padding:7px 12px;border-radius:8px;font-weight:600;font-size:14px}
+@media (prefers-color-scheme:dark){.play{color:#0b1a1d}}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 64px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:32px}
+nav.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;font-size:14px}
+nav.toc summary{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 8px;font-weight:700;cursor:pointer;list-style:none}nav.toc summary::-webkit-details-marker{display:none}
+nav.toc ol{list-style:none;margin:0;padding:0}nav.toc li{margin:2px 0}
+nav.toc a{color:var(--text);text-decoration:none;display:block;padding:3px 8px;border-radius:6px}
+nav.toc a:hover{background:var(--note)}nav.toc ol ol{padding-inline-start:12px;font-size:13px}nav.toc ol ol a{color:var(--muted)}
+main{min-width:0}
+main h1{font-size:34px;line-height:1.2;margin:0 0 12px}
+main h2{font-size:24px;margin:44px 0 10px;padding-top:8px;border-top:1px solid var(--border)}
+main h3{font-size:18px;margin:28px 0 6px}
+main p,main li{max-width:78ch}
+.table{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;font-size:15px}
+th,td{padding:8px 12px;border-bottom:1px solid var(--border);text-align:start;vertical-align:top}
+th{background:var(--note)}
+.note{background:var(--note);border-inline-start:4px solid var(--primary);padding:10px 14px;border-radius:8px;margin:14px 0;max-width:78ch}
+label{position:relative}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em}
+.top{display:inline-block;margin-top:40px}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:16px}nav.toc{position:static;max-height:none;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px}nav.toc summary{margin:0;font-size:15px;color:var(--text);text-transform:none;letter-spacing:0}nav.toc summary::after{content:" ▾"}nav.toc details[open] summary{margin-bottom:8px}nav.toc ol ol{display:none}main h1{font-size:28px}.bar{gap:8px}.bar .name{font-size:16px}.play{padding:6px 10px;font-size:13px}.bar select{padding:5px 6px}}
+@media (max-width:520px){.play{display:none}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<img src="../../assets/icons/equipora.png" alt="">
+<span class="name">Equipora</span>
+<label><span class="sr">Lingua</span><select aria-label="Lingua" onchange="location.href=this.value"><option value="en.html">English</option><option value="tr.html">Türkçe</option><option value="de.html">Deutsch</option><option value="fr.html">Français</option><option value="it.html" selected>Italiano</option><option value="ru.html">Русский</option><option value="ar.html">العربية</option><option value="ko.html">한국어</option></select></label>
+<a class="play" href="https://play.google.com/store/apps/details?id=com.beydemirtechnology.equipora" rel="noopener">Disponibile su Google Play</a>
+</div></header>
+<div class="wrap">
+<nav class="toc" aria-label="Indice"><details id="tocd" open><summary>Indice</summary><ol><li><a href="#primi-passi">Primi passi</a><ol><li><a href="#installazione-e-primo-avvio">Installazione e primo avvio</a></li><li><a href="#lingua-e-tema">Lingua e tema</a></li><li><a href="#struttura-delle-schermate">Struttura delle schermate</a></li></ol></li><li><a href="#attrezzature">Attrezzature</a><ol><li><a href="#aggiungere-un-attrezzatura">Aggiungere un’attrezzatura</a></li><li><a href="#stati">Stati</a></li><li><a href="#dettaglio-attrezzatura">Dettaglio attrezzatura</a></li><li><a href="#elenco-ricerca-e-azioni-multiple">Elenco, ricerca e azioni multiple</a></li><li><a href="#eliminazione-e-cestino">Eliminazione e cestino</a></li></ol></li><li><a href="#etichette-qr-e-scansione">Etichette QR e scansione</a><ol><li><a href="#stampare-le-etichette">Stampare le etichette</a></li><li><a href="#scansionare">Scansionare</a></li><li><a href="#vecchie-etichette-e-sostituzione">Vecchie etichette e sostituzione</a></li></ol></li><li><a href="#taratura">Taratura</a><ol><li><a href="#registrare-una-taratura">Registrare una taratura</a></li><li><a href="#stati-di-taratura">Stati di taratura</a></li><li><a href="#verifiche-intermedie-e-verificazioni-periodiche">Verifiche intermedie e verificazioni periodiche</a></li><li><a href="#invio-in-taratura">Invio in taratura</a></li><li><a href="#valutazione-d-impatto-e-deriva">Valutazione d’impatto e deriva</a></li><li><a href="#aziende">Aziende</a></li></ol></li><li><a href="#manutenzione">Manutenzione</a><ol><li><a href="#registrare-una-manutenzione">Registrare una manutenzione</a></li><li><a href="#ricambi-dal-magazzino">Ricambi dal magazzino</a></li><li><a href="#kit-di-manutenzione">Kit di manutenzione</a></li><li><a href="#segnalare-un-guasto">Segnalare un guasto</a></li><li><a href="#fermo-mtbf-e-mttr">Fermo, MTBF e MTTR</a></li><li><a href="#manutenzione-a-contatore-e-checklist">Manutenzione a contatore e checklist</a></li></ol></li><li><a href="#consegne-ubicazioni-attivita-e-prenotazioni">Consegne, ubicazioni, attività e prenotazioni</a><ol><li><a href="#consegna-e-ritiro">Consegna e ritiro</a></li><li><a href="#ubicazioni-e-scaffali">Ubicazioni e scaffali</a></li><li><a href="#attivita">Attività</a></li><li><a href="#prenotazioni">Prenotazioni</a></li><li><a href="#inventario-attrezzature">Inventario attrezzature</a></li></ol></li><li><a href="#magazzino">Magazzino</a><ol><li><a href="#articolo-di-magazzino">Articolo di magazzino</a></li><li><a href="#carico-scarico-trasferimento-conteggio">Carico, scarico, trasferimento, conteggio</a></li><li><a href="#conteggio-giacenze-per-scaffale">Conteggio giacenze per scaffale</a></li><li><a href="#fornitori-suggerimento-d-ordine-e-ordini">Fornitori, suggerimento d’ordine e ordini</a></li><li><a href="#avvisi-di-magazzino-ed-etichette">Avvisi di magazzino ed etichette</a></li></ol></li><li><a href="#report-ed-esportazione">Report ed esportazione</a><ol><li><a href="#report">Report</a></li><li><a href="#pacchetto-audit-calendario-report-mensile">Pacchetto audit, calendario, report mensile</a></li><li><a href="#esporta-in-excel-tutti-i-dati">Esporta in Excel (tutti i dati)</a></li><li><a href="#documenti">Documenti</a></li></ol></li><li><a href="#importazione-da-excel">Importazione da Excel</a></li><li><a href="#creare-un-team-e-lavorare-insieme">Creare un team e lavorare insieme</a><ol><li><a href="#1-accedere">1. Accedere</a></li><li><a href="#2-creare-il-team-telefono-del-responsabile">2. Creare il team (telefono del responsabile)</a></li><li><a href="#3-invitare-persone">3. Invitare persone</a></li><li><a href="#4-entrare-nel-team-altri-telefoni">4. Entrare nel team (altri telefoni)</a></li><li><a href="#ruoli">Ruoli</a></li><li><a href="#come-funziona-la-sincronizzazione">Come funziona la sincronizzazione</a></li><li><a href="#piano-del-team">Piano del team</a></li><li><a href="#lasciare-il-team-eliminare-l-account">Lasciare il team, eliminare l’account</a></li></ol></li><li><a href="#backup-e-cambio-di-telefono">Backup e cambio di telefono</a><ol><li><a href="#backup-manuale">Backup manuale</a></li><li><a href="#backup-automatico">Backup automatico</a></li><li><a href="#ripristino">Ripristino</a></li><li><a href="#nuovo-telefono">Nuovo telefono</a></li></ol></li><li><a href="#promemoria-e-impostazioni">Promemoria e impostazioni</a><ol><li><a href="#notifiche">Notifiche</a></li><li><a href="#altre-impostazioni">Altre impostazioni</a></li></ol></li><li><a href="#versione-gratuita-e-pro">Versione gratuita e Pro</a></li><li><a href="#privacy-e-sicurezza">Privacy e sicurezza</a></li><li><a href="#domande-frequenti">Domande frequenti</a></li></ol></details></nav>
+<script>if(matchMedia("(max-width:860px)").matches){var d=document.getElementById("tocd");d.open=false;d.addEventListener("click",function(e){if(e.target.tagName==="A")d.open=false;});}</script>
+<main id="top">
+<h1>Guida all’uso di Equipora</h1>
+<p>Equipora gestisce attrezzature, tarature, manutenzioni, consegne al personale e il magazzino ricambi in un’unica app Android, anche senza internet. Questa guida spiega tutto passo dopo passo: dal primo avvio al lavoro in team, dal magazzino e dagli ordini fino ai report.</p>
+<aside class="note">Equipora <strong>registra</strong> le tarature eseguite dal vostro fornitore; non tara gli strumenti e non ne certifica l’accuratezza.</aside>
+<h2 id="primi-passi">Primi passi</h2>
+<h3 id="installazione-e-primo-avvio">Installazione e primo avvio</h3>
+<ol><li>Installate Equipora da Google Play. Non serve un account.</li><li>Al primo avvio, <strong>Crea set iniziale</strong> aggiunge categorie (strumenti di misura, apparecchiature di prova, elettroutensili, informatica, veicoli) e ubicazioni (sede, magazzino, controllo qualità, reparto produzione, squadra esterna, assistenza). Non vengono create attrezzature di esempio. In alternativa scegliete <strong>Inizia vuoto</strong>. Tutto si può rinominare o eliminare in seguito.</li><li>In <strong>Altro › Impostazioni</strong> indicate nome dell’azienda, valuta, prefisso dei codici (es. <code>EQ-</code> → <code>EQ-0001</code>) e orario dei promemoria.</li></ol>
+<h3 id="lingua-e-tema">Lingua e tema</h3>
+<p>L’app è disponibile in italiano, inglese, turco, tedesco, francese, russo, arabo e coreano. Sceglietela in <strong>Impostazioni › Lingua</strong>; da Android 13 anche nelle impostazioni del telefono <em>App › Equipora › Lingua</em>. In arabo le schermate vanno da destra a sinistra. <strong>Tema</strong>: Sistema, Chiaro o Scuro.</p>
+<h3 id="struttura-delle-schermate">Struttura delle schermate</h3>
+<p>Le cinque schede in basso:</p>
+<div class="table"><table><thead><tr><th>Scheda</th><th>Contenuto</th></tr></thead><tbody><tr><td>Panoramica</td><td>Riepilogo del giorno: tarature scadute e in scadenza, manutenzioni, segnalazioni di guasto, avvisi di magazzino, attività recenti</td></tr><tr><td>Attrezzature</td><td>Tutte le attrezzature; ricerca, filtri, azioni multiple</td></tr><tr><td>Scansiona</td><td>Lettore QR / codici a barre</td></tr><tr><td>Registri</td><td>Tarature, manutenzioni e consegne</td></tr><tr><td>Altro</td><td>Report, team, magazzino, aziende, attività, backup, impostazioni e tutto il resto</td></tr></tbody></table></div>
+<p>Potete aggiungere il <strong>widget Equipora</strong> alla schermata Home (scadute, in scadenza, manutenzione). Tenendo premuta l’icona compaiono le scorciatoie <strong>Scansiona etichetta</strong> e <strong>Aggiungi attrezzatura</strong>.</p>
+<h2 id="attrezzature">Attrezzature</h2>
+<h3 id="aggiungere-un-attrezzatura">Aggiungere un’attrezzatura</h3>
+<p><strong>Attrezzature › +</strong> (o <em>Aggiungi la prima attrezzatura</em> in Panoramica):</p>
+<ol><li><strong>Nome attrezzatura</strong> e <strong>Codice attrezzatura</strong> sono obbligatori; il codice è proposto automaticamente e deve essere unico.</li><li>Scegliete <strong>Categoria</strong>, <strong>Stato</strong>, <strong>Ubicazione</strong> e <strong>Posizione abituale</strong> (lo scaffale dove si trova di solito). <em>Nuova categoria</em>, <em>Nuova ubicazione</em> e <em>Aggiungi nuovo stato</em> in fondo agli elenchi creano voci senza uscire dal modulo.</li><li>Marca, modello, numero di serie, descrizione, data e prezzo d’acquisto, fornitore e date di garanzia sono facoltativi.</li><li>Con <strong>Richiede taratura</strong> inserite l’intervallo (giorni, settimane, mesi o anni), il criterio di accettazione / tolleranza, l’intervallo delle verifiche intermedie e la periodicità della verificazione. I valori predefiniti della categoria vengono ripresi.</li><li>Scattate o scegliete una foto di copertina. Le altre foto (fino a 12) si aggiungono dal dettaglio.</li><li><strong>Quante crearne</strong> crea fino a 50 attrezzature uguali con codici consecutivi.</li></ol>
+<p>Per un accessorio scegliete l’attrezzatura principale in <strong>Parte di un set</strong>; i componenti possono essere consegnati insieme al set.</p>
+<h3 id="stati">Stati</h3>
+<div class="table"><table><thead><tr><th>Stato</th><th>Conta come attiva</th><th>Scadenze</th></tr></thead><tbody><tr><td>In uso, In magazzino, In manutenzione</td><td>Sì</td><td>Seguite, con promemoria</td></tr><tr><td>Fuori servizio, Guasto, Dismesso</td><td>No</td><td>Sospese, nessun promemoria</td></tr></tbody></table></div>
+<p><strong>Stato personalizzato:</strong> con <strong>Aggiungi nuovo stato</strong> in fondo all’elenco create ad esempio «In taratura» o «A noleggio» e scegliete a quale stato standard deve somigliare. Questa scelta decide se l’attrezzatura è attiva e se i promemoria continuano.</p>
+<h3 id="dettaglio-attrezzatura">Dettaglio attrezzatura</h3>
+<p>Toccate un’attrezzatura o scansionatene il QR: stato di taratura, ubicazione e consegna, dati generali, componenti, acquisto e garanzia, manutenzione (con riepilogo guasti e fermi), kit di manutenzione, attività e prenotazioni, foto, documenti e cronologia. I tre riquadri in alto: <strong>Etichetta QR</strong>, <strong>Consegna / Ritiro</strong> e <strong>Aggiungi</strong> (taratura, verifica intermedia, verificazione periodica, manutenzione). Il menu in alto a destra: cambia stato, stampa etichetta, copia, elimina.</p>
+<p>Se l’ultima taratura è <strong>Non superata</strong>, in alto compare un avviso rosso; un tocco imposta <em>Fuori servizio</em>.</p>
+<h3 id="elenco-ricerca-e-azioni-multiple">Elenco, ricerca e azioni multiple</h3>
+<p>Cercate per nome, codice o numero di serie e filtrate per stato, categoria, ubicazione, stato di taratura, consegna e garanzia. Tenendo premuta una riga si selezionano più voci: cambia stato, sposta, cambia categoria, stampa etichette, invia in taratura o elimina.</p>
+<h3 id="eliminazione-e-cestino">Eliminazione e cestino</h3>
+<p>Attrezzature e registrazioni eliminate finiscono in <strong>Altro › Cestino</strong>, da cui si ripristinano o si eliminano definitivamente. Anche <strong>Annulla</strong> subito dopo l’eliminazione funziona.</p>
+<h2 id="etichette-qr-e-scansione">Etichette QR e scansione</h2>
+<h3 id="stampare-le-etichette">Stampare le etichette</h3>
+<p><strong>Altro › Stampa etichette QR</strong> o dettaglio › menu › <strong>Stampa etichetta</strong>:</p>
+<ul><li><strong>A4 · 3 × 8 (70 × 37 mm)</strong> fogli standard o <strong>Singola · 62 × 29 mm</strong> per stampanti di etichette.</li><li><strong>Stampa stato di taratura</strong> aggiunge data dell’ultima e della prossima taratura e numero di certificato.</li><li>Su un foglio A4 già usato si possono saltare le prime etichette.</li><li><strong>Condividi</strong> genera un PDF, <strong>Stampa</strong> apre la stampa di Android. Lasciate la scala al <em>100% / dimensione reale</em>.</li></ul>
+<p>Il QR contiene solo un codice casuale; chi lo scansiona non vede alcun dato.</p>
+<h3 id="scansionare">Scansionare</h3>
+<p>Nella scheda <strong>Scansiona</strong> inquadrate un’etichetta: si apre l’attrezzatura. Un codice a barre del produttore viene cercato come numero di serie. Per un’etichetta sconosciuta: <strong>Nuova attrezzatura con questa etichetta</strong> o <strong>Collega ad attrezzatura esistente</strong>. Senza fotocamera: <strong>Cerca per codice</strong> (codice, nome o numero di serie). Lo stesso lettore riconosce etichette di scaffale e articoli di magazzino.</p>
+<h3 id="vecchie-etichette-e-sostituzione">Vecchie etichette e sostituzione</h3>
+<p>Per usare etichette di un altro sistema: dettaglio › <strong>Etichetta QR › Collega un’etichetta esistente</strong>, poi scansionate. Se un’etichetta si perde, ristampatela; per invalidare la vecchia scegliete <strong>Emetti nuova etichetta</strong>.</p>
+<h2 id="taratura">Taratura</h2>
+<h3 id="registrare-una-taratura">Registrare una taratura</h3>
+<p>Dettaglio › <strong>Aggiungi › Taratura</strong>:</p>
+<ol><li>Data, <strong>Data della prossima taratura</strong> (proposta dall’intervallo) ed <strong>Esito</strong>: Superata, Non superata, Condizionata o In attesa.</li><li>N. di certificato, laboratorio (collegato automaticamente alla scheda azienda), <strong>Stato all’arrivo</strong> (in / fuori tolleranza), regolazione eseguita, strumento di riferimento e campione usati, costo, note.</li><li>Con esito <strong>Condizionata</strong> scrivete la limitazione (es. «solo 0–100 mm»); compare come banda gialla.</li><li>Tabella facoltativa <strong>Risultati di misura</strong> (nominale, lettura, tolleranza, incertezza) e checklist.</li><li>Allegate PDF o foto con <strong>Aggiungi certificato</strong>.</li></ol>
+<h3 id="stati-di-taratura">Stati di taratura</h3>
+<div class="table"><table><thead><tr><th>Stato</th><th>Significato</th></tr></thead><tbody><tr><td>In regola</td><td>Prossima data fuori dal periodo di avviso</td></tr><tr><td>Mancano X giorni / Scade oggi</td><td>Prossima data entro una soglia di avviso (predefinite 30 / 15 / 7 giorni)</td></tr><tr><td>In ritardo di X giorni</td><td>La prossima data è superata</td></tr><tr><td>Non superata</td><td>Ultimo esito <em>Non superata</em></td></tr><tr><td>Esito in attesa</td><td>Ultimo esito <em>In attesa</em></td></tr><tr><td>Senza scadenza</td><td>Nessuna prossima data inserita</td></tr><tr><td>Certificato mancante</td><td>Superata ma senza numero né file del certificato</td></tr></tbody></table></div>
+<h3 id="verifiche-intermedie-e-verificazioni-periodiche">Verifiche intermedie e verificazioni periodiche</h3>
+<p>Registrate una <strong>Verifica intermedia</strong> tra due tarature e una <strong>Verificazione periodica</strong> per i controlli di legge (ad esempio strumenti per pesare). Ognuna ha scadenze e promemoria propri e non cambia la data di taratura. Per la verificazione il periodo decorre dall’anno del bollo; Equipora propone come ultimo giorno utile la fine di febbraio dell’anno successivo alla scadenza.</p>
+<h3 id="invio-in-taratura">Invio in taratura</h3>
+<p><strong>Altro › Spedizioni in taratura › +</strong> oppure selezione multiple › <em>Invia in taratura</em>: laboratorio, data di invio e rientro previsto. Al rientro, <strong>Registra rientro</strong> apre una registrazione di taratura; la spedizione si chiude quando tutto è rientrato.</p>
+<h3 id="valutazione-d-impatto-e-deriva">Valutazione d’impatto e deriva</h3>
+<p>Se uno strumento non supera la taratura o arriva <em>fuori tolleranza</em>, nel dettaglio compare <strong>Valutazione d’impatto</strong>: chi lo aveva, dov’era nel periodo e quali manutenzioni sono state fatte; scrivete la valutazione e chiudetela. Con i punti di misura compaiono un <strong>grafico di deriva</strong> e un intervallo suggerito.</p>
+<h3 id="aziende">Aziende</h3>
+<p><strong>Altro › Aziende</strong>: laboratori, aziende di assistenza e fornitori con numero di accreditamento e contatti. Le registrazioni con nome corrispondente vengono collegate automaticamente.</p>
+<h2 id="manutenzione">Manutenzione</h2>
+<h3 id="registrare-una-manutenzione">Registrare una manutenzione</h3>
+<p>Dettaglio › <strong>Aggiungi › Manutenzione</strong>: data, tipo (preventiva, correttiva, ispezione, pulizia, riparazione, altro), lavoro svolto, fornitore del servizio, tecnico, parti sostituite, costi di manodopera e ricambi, <strong>Prossima manutenzione</strong> e allegati. Un interruttore imposta <em>In manutenzione</em> e, a lavoro finito, di nuovo <em>In uso</em>. Con una prossima data la manutenzione è pianificata e ricordata.</p>
+<h3 id="ricambi-dal-magazzino">Ricambi dal magazzino</h3>
+<p>Nel modulo, <strong>Ricambi dal magazzino › Aggiungi ricambio dal magazzino</strong>: scegliete ricambio e quantità; al salvataggio vengono scaricati e il costo è proposto.</p>
+<h3 id="kit-di-manutenzione">Kit di manutenzione</h3>
+<p>Dettaglio › <strong>Kit di manutenzione</strong> › Aggiungi: ricambi e quantità usati a ogni manutenzione. Il kit vale per <strong>Questa attrezzatura</strong> o per <strong>tutte le attrezzature della categoria</strong>; il kit proprio sostituisce quello della categoria. Una nuova manutenzione riprende automaticamente i ricambi dal magazzino. Le attrezzature con manutenzione vicina e kit incompleto sono segnalate in Panoramica.</p>
+<h3 id="segnalare-un-guasto">Segnalare un guasto</h3>
+<p>Dettaglio › sezione Manutenzione › <strong>Segnala guasto</strong>: descrivete il problema; se l’attrezzatura non può funzionare attivate <strong>L’attrezzatura non è utilizzabile</strong> (stato <em>Guasto</em>). La segnalazione diventa un’attività di manutenzione aperta con scadenza oggi e compare con un badge rosso in Attività, nel dettaglio e in Panoramica. Nel team anche i <strong>Visualizzatori</strong> possono segnalare guasti.</p>
+<p>Chi ripara apre l’attività e tocca <strong>Crea intervento di manutenzione</strong>: il modulo arriva come <em>Correttiva</em>, con il testo della segnalazione e le ore trascorse come fermo; salvando l’attività si chiude.</p>
+<h3 id="fermo-mtbf-e-mttr">Fermo, MTBF e MTTR</h3>
+<p>Con tipo <em>Correttiva</em> o <em>Riparazione</em> compare la sezione <strong>Guasto e fermo</strong>: ore di indisponibilità e causa. Il dettaglio e lo storico mostrano per gli ultimi 12 mesi numero di guasti, fermo totale, <strong>MTBF</strong> (tempo medio tra guasti), <strong>MTTR</strong> (tempo medio di riparazione) e <strong>disponibilità %</strong>. <strong>Report › Guasti e fermi</strong> dà gli stessi valori per attrezzatura.</p>
+<h3 id="manutenzione-a-contatore-e-checklist">Manutenzione a contatore e checklist</h3>
+<p>Impostate sull’attrezzatura un’<strong>unità di contatore</strong> (ore, km, cicli) e un intervallo e inserite le letture; ricevete un avviso negli ultimi 10% e al superamento. In <strong>Altro › Checklist</strong> definite i passaggi per categoria; si spuntano nei moduli di manutenzione e taratura.</p>
+<h2 id="consegne-ubicazioni-attivita-e-prenotazioni">Consegne, ubicazioni, attività e prenotazioni</h2>
+<h3 id="consegna-e-ritiro">Consegna e ritiro</h3>
+<p>Dettaglio › <strong>Consegna</strong>: persona, data, eventuale nuova ubicazione, condizione e <strong>firma</strong> con il dito. Poi potete condividere il <strong>Verbale di consegna</strong> in PDF. Al rientro <strong>Ritiro</strong>: data, ubicazione di rientro, condizione e firma; viene prodotto un verbale di restituzione. Gestite le persone in <strong>Altro › Persone</strong>; chi lascia l’azienda va reso <em>Non attiva</em> invece di eliminarlo.</p>
+<h3 id="ubicazioni-e-scaffali">Ubicazioni e scaffali</h3>
+<p><strong>Altro › Ubicazioni</strong>: luoghi annidati (edificio › stanza › scaffale › vano) con codice e tipo. Dalla schermata dell’ubicazione stampate le <strong>etichette di scaffale</strong>. Scansionando un’etichetta di scaffale si aprono attrezzature e giacenze di quello scaffale; <strong>Sistema qui</strong> permette di scansionare etichette in sequenza per spostarle tutte lì. Le attrezzature fuori dalla <em>Posizione abituale</em> sono segnalate.</p>
+<h3 id="attivita">Attività</h3>
+<p><strong>Altro › Attività</strong>: chi fa cosa entro quando. Un’attività collegata a un’attrezzatura si completa da sola quando si salva la registrazione corrispondente. Promemoria 3 giorni prima e alla scadenza. Nel team il filtro <strong>Mie</strong> mostra le vostre attività.</p>
+<h3 id="prenotazioni">Prenotazioni</h3>
+<p>Dettaglio › <strong>Prenota</strong>: pianificate chi avrà lo strumento e quando. Le sovrapposizioni sono rifiutate; consegnando un’attrezzatura prenotata da altri compare un avviso.</p>
+<h3 id="inventario-attrezzature">Inventario attrezzature</h3>
+<p><strong>Altro › Inventario</strong>: avviate il conteggio di un’ubicazione (con le sotto-ubicazioni) o di tutto e scansionate le etichette in sequenza. Il risultato elenca attese, trovate, mancanti, inattese ed etichette sconosciute; spostate le inattese con un tocco e condividete il risultato in CSV o PDF.</p>
+<h2 id="magazzino">Magazzino</h2>
+<h3 id="articolo-di-magazzino">Articolo di magazzino</h3>
+<p><strong>Altro › Magazzino › +</strong>: nome, codice (automatico), unità (pz, kg, m, l…), codice a barre, categoria, <strong>Minimo</strong>, <strong>Quantità da ordinare</strong>, costo unitario, <strong>Fornitore</strong> e suo codice articolo, <strong>Traccia lotti e scadenza</strong>. La versione gratuita consente 15 articoli.</p>
+<h3 id="carico-scarico-trasferimento-conteggio">Carico, scarico, trasferimento, conteggio</h3>
+<p>Nella schermata dell’articolo:</p>
+<ul><li><strong>Carico</strong>: quantità, scaffale, lotto e scadenza (obbligatori con tracciatura lotti), prezzo unitario, n. del DDT.</li><li><strong>Scarico</strong>: scaffale e lotto di origine (proposto prima quello con scadenza più vicina), quantità, <strong>Motivo</strong> (utilizzo, scarto, vendita, reso al fornitore, altro) e destinatario.</li><li><strong>Trasferimento</strong>: da scaffale a scaffale.</li><li><strong>Conteggio</strong>: inserite la quantità reale; la differenza viene registrata.</li></ul>
+<p>La sezione <strong>Consumo</strong> mostra lo scarico degli ultimi 90 giorni, la media giornaliera, <strong>per quanti giorni basta circa la giacenza</strong>, gli scarti e le quantità in ordine.</p>
+<h3 id="conteggio-giacenze-per-scaffale">Conteggio giacenze per scaffale</h3>
+<p>Schermata ubicazione › <strong>Conteggio giacenze</strong>: articoli dello scaffale (e sotto) con le quantità registrate; scrivete quanto contato, le righe vuote restano invariate. Il lettore in alto salta alla riga di un codice a barre o di un’etichetta di magazzino scansionati.</p>
+<h3 id="fornitori-suggerimento-d-ordine-e-ordini">Fornitori, suggerimento d’ordine e ordini</h3>
+<ol><li>In <strong>Aziende</strong> aprite l’azienda e attivate <strong>Fornitore di ricambi / consumabili</strong>; sceglietelo sull’articolo.</li><li>Quando gli articoli scendono al minimo, l’elenco di magazzino mostra <strong>Suggerimento d’ordine</strong>. Toccate <strong>Mostra</strong>: articoli raggruppati per fornitore, quantità già ordinate considerate, quantità proposta (quantità da ordinare, altrimenti fino al doppio del minimo). Toccate <strong>Crea bozza d’ordine</strong>.</li><li>Nell’ordine aggiungete o modificate articoli, indicate la data prevista e toccate <strong>Segna come ordinato</strong>. Con l’icona di condivisione inviate l’ordine al fornitore in PDF o Excel.</li><li>All’arrivo toccate <strong>Ricevi</strong> sulla riga: quantità, scaffale, lotto, prezzo. Le consegne parziali risultano <em>Ricevuto in parte</em>; arrivato tutto, l’ordine diventa <em>Ricevuto</em>.</li></ol>
+<h3 id="avvisi-di-magazzino-ed-etichette">Avvisi di magazzino ed etichette</h3>
+<p>Articoli al minimo e lotti vicini o oltre la scadenza generano notifiche e compaiono in Panoramica. Per articoli senza codice a barre stampate un’<strong>Etichetta magazzino</strong> con l’icona QR.</p>
+<h2 id="report-ed-esportazione">Report ed esportazione</h2>
+<h3 id="report">Report</h3>
+<p><strong>Altro › Report</strong>: numeri chiave e indicatori degli ultimi 12 mesi (tarature puntuali, tasso di esiti negativi, costo mensile). Il filtro (periodo, ubicazione, categoria) vale per tutti i report. Ogni report si condivide in <strong>PDF, CSV, Excel</strong> o si stampa.</p>
+<div class="table"><table><thead><tr><th>Gruppo</th><th>Report</th></tr></thead><tbody><tr><td>Attrezzature</td><td>Tutte, per categoria, per ubicazione, elenco consegne, costi</td></tr><tr><td>Taratura</td><td>In scadenza, scadute</td></tr><tr><td>Manutenzione</td><td>Storico manutenzioni, guasti e fermi</td></tr><tr><td>Magazzino</td><td>Stato giacenze (con data di fine: giacenza a quel giorno), movimenti, sotto il minimo, scadenze, consumo e copertura, giacenze ferme, scarti</td></tr></tbody></table></div>
+<h3 id="pacchetto-audit-calendario-report-mensile">Pacchetto audit, calendario, report mensile</h3>
+<ul><li><strong>Pacchetto audit</strong>: registro attrezzature (ISO 9001 7.1.5), tarature scadute, registrazioni, elenco aziende e certificati in un ZIP.</li><li><strong>Aggiungi le scadenze al calendario</strong>: le date dei prossimi 12 mesi in un file <code>.ics</code> per Google Calendar o Outlook.</li><li><strong>Report di stato mensile</strong>: se attivo, il 1° di ogni mese viene creato un PDF con lavori scaduti e in arrivo e i dati del mese precedente, con notifica; <em>Crea il report ora</em> lo produce subito.</li></ul>
+<h3 id="esporta-in-excel-tutti-i-dati">Esporta in Excel (tutti i dati)</h3>
+<p><strong>Report › Esporta in Excel (tutti i dati)</strong> o Magazzino › menu: un file .xlsx con i fogli <em>About, Items, Stock, Movements, Suppliers, PurchaseOrders, Assets, Maintenance</em>. Nomi di colonna fissi in inglese, date aaaa-mm-gg, numeri con il punto e senza separatore delle migliaia. L’importazione Excel di qualsiasi ERP, gestionale o BI (SAP, Odoo, TeamSystem, Power BI…) mappa le colonne una sola volta.</p>
+<h3 id="documenti">Documenti</h3>
+<p><strong>Altro › Documenti</strong>: tutti i certificati, documenti e foto in un elenco; filtrate per tipo e data e condividete la selezione in ZIP.</p>
+<h2 id="importazione-da-excel">Importazione da Excel</h2>
+<ul><li><strong>Attrezzature</strong>: <em>Altro › Importa da Excel / CSV</em>. Ottenete il modello con <em>Condividi un modello di esempio</em> o salvate il vostro elenco in CSV. Associate le colonne (proposte dalle intestazioni), controllate nell’anteprima le righe da aggiungere, saltare e correggere e toccate <strong>Importa</strong>. Le attrezzature esistenti non vengono mai modificate; un file corretto si può reimportare in sicurezza.</li><li><strong>Magazzino</strong>: <em>Magazzino › menu › Importa magazzino</em>: articoli e giacenze iniziali (codice scaffale, lotto, scadenza).</li><li><strong>Storico tarature</strong>: <em>Altro › Importa storico tarature</em>: le vecchie registrazioni sono abbinate tramite codice attrezzatura.</li></ul>
+<p>Si leggono date come <code>15.01.2026</code>, <code>2026-01-15</code> e i numeri data di Excel; separatore virgola, punto e virgola o tabulazione.</p>
+<h2 id="creare-un-team-e-lavorare-insieme">Creare un team e lavorare insieme</h2>
+<p>Un team permette a più telefoni di usare lo stesso inventario. <strong>Finché non create un team, nessun dato lascia il telefono.</strong></p>
+<h3 id="1-accedere">1. Accedere</h3>
+<p><strong>Altro › Team</strong>: <strong>Continua con Google</strong> o con e-mail (e-mail e password di almeno 6 caratteri; <em>Non hai un account? Creane uno</em>, <em>Password dimenticata</em>).</p>
+<h3 id="2-creare-il-team-telefono-del-responsabile">2. Creare il team (telefono del responsabile)</h3>
+<p><strong>Crea un team</strong> › nome del team. Diventate <strong>Proprietario</strong> e tutte le registrazioni del telefono vengono caricate nel team.</p>
+<h3 id="3-invitare-persone">3. Invitare persone</h3>
+<p><strong>Invita persone</strong> › ruolo › <strong>Crea codice di invito</strong> › <strong>Condividi codice</strong> (WhatsApp, e-mail…). Il codice di 8 caratteri vale 7 giorni per massimo 10 persone.</p>
+<h3 id="4-entrare-nel-team-altri-telefoni">4. Entrare nel team (altri telefoni)</h3>
+<p>L’altra persona installa Equipora, accede da <strong>Altro › Team</strong> e tocca <strong>Entra con un codice di invito</strong> › inserisce il codice. I dati del team vengono scaricati.</p>
+<h3 id="ruoli">Ruoli</h3>
+<div class="table"><table><thead><tr><th>Ruolo</th><th>Vede</th><th>Modifica</th><th>Invita</th><th>Segnala guasti</th></tr></thead><tbody><tr><td>Proprietario</td><td>✓</td><td>✓</td><td>amministratore, membro, visualizzatore</td><td>✓</td></tr><tr><td>Amministratore</td><td>✓</td><td>✓</td><td>membro, visualizzatore</td><td>✓</td></tr><tr><td>Membro</td><td>✓</td><td>✓</td><td>—</td><td>✓</td></tr><tr><td>Visualizzatore</td><td>✓</td><td>—</td><td>—</td><td>✓</td></tr></tbody></table></div>
+<p>Proprietario e amministratori cambiano i ruoli e rimuovono persone; il proprietario può cedere il team.</p>
+<h3 id="come-funziona-la-sincronizzazione">Come funziona la sincronizzazione</h3>
+<ul><li>Con l’app aperta la sincronizzazione avviene da sola: la modifica di un collega arriva in pochi secondi e le vostre vengono inviate in pochi secondi. Ad app chiusa il telefono sincronizza circa ogni 15 minuti. Non serve premere <strong>Sincronizza ora</strong>, che resta comunque disponibile. Senza internet nulla va perso, le modifiche attendono.</li><li>I membri del team vengono aggiunti automaticamente alle <strong>Persone</strong> e si possono scegliere subito quando si affida un’attrezzatura. Chi è già stato inserito a mano con la stessa e-mail non viene aggiunto due volte.</li><li>Se lo stesso record cambia su due telefoni, vale l’ultima modifica. Gli storici (tarature, movimenti di magazzino) si aggiungono soltanto; due scarichi contemporanei non si sovrascrivono.</li><li>Se due telefoni danno lo stesso codice ad attrezzature diverse, la prima creata lo mantiene; l’altra riceve un nuovo codice e venite avvisati.</li><li>Il dettaglio mostra chi l’ha modificato per ultimo. Se la vostra e-mail corrisponde a una persona, la Panoramica elenca le attrezzature <strong>Affidate a me</strong>.</li><li>Foto e file dei certificati non si sincronizzano ancora; solo le registrazioni.</li></ul>
+<h3 id="piano-del-team">Piano del team</h3>
+<p>Un team è <strong>gratuito fino a 2 persone</strong>. Per team più grandi serve un abbonamento Google Play in <strong>Team › Piano del team</strong> (compare con il prezzo quando è in vendita). Se l’abbonamento termina nulla viene eliminato; il team diventa di sola lettura.</p>
+<h3 id="lasciare-il-team-eliminare-l-account">Lasciare il team, eliminare l’account</h3>
+<p>I membri toccano <strong>Lascia il team</strong>; il proprietario, rimasto solo, <strong>Chiudi il team</strong>. I dati restano sul telefono. Poi <strong>Elimina account</strong> lo cancella definitivamente.</p>
+<h2 id="backup-e-cambio-di-telefono">Backup e cambio di telefono</h2>
+<h3 id="backup-manuale">Backup manuale</h3>
+<p><strong>Altro › Backup e ripristino › Backup</strong>: tutte le registrazioni, le impostazioni e, a scelta, foto e documenti in un file. Con <strong>Proteggi con password</strong> il file è cifrato AES-256; senza password non si apre. Conservatelo con <strong>Condividi</strong> (e-mail, Drive) o <strong>Salva</strong>.</p>
+<h3 id="backup-automatico">Backup automatico</h3>
+<p>Attivate <strong>Backup automatico settimanale</strong> e scegliete una cartella Google Drive o OneDrive con <strong>Copia anche in una cartella</strong>. Gli ultimi 3 backup restano sul telefono e nella cartella.</p>
+<h3 id="ripristino">Ripristino</h3>
+<p><strong>Scegli file di backup</strong> › anteprima › metodo: <strong>Aggiungi solo i nuovi record</strong>, <strong>Esamina le attrezzature corrispondenti</strong> o <strong>Sostituisci tutti i dati</strong> (prima viene fatta una copia di sicurezza). In caso di errore non cambia nulla.</p>
+<h3 id="nuovo-telefono">Nuovo telefono</h3>
+<ol><li>Sul vecchio telefono fate un backup con le foto (o usate la cartella del backup automatico).</li><li>Installate Equipora sul nuovo e scegliete <strong>Ripristina da backup</strong>.</li><li>Recuperate Pro con <strong>Altro › Equipora Pro › Ripristina acquisto</strong> con lo stesso account Google.</li><li>In un team basta accedere con lo stesso account; i dati arrivano dal team.</li></ol>
+<aside class="note">Il backup automatico di Android è disattivato per Equipora. Fate sempre un backup prima di disinstallare.</aside>
+<h2 id="promemoria-e-impostazioni">Promemoria e impostazioni</h2>
+<h3 id="notifiche">Notifiche</h3>
+<p>Attivate <strong>Impostazioni › Promemoria</strong> e consentite le notifiche. Soglie (predefinite 30 / 15 / 7 giorni) e orario del controllo giornaliero sono regolabili. Ricevete avvisi per tarature, verifiche intermedie e verificazioni in scadenza, scadute o non superate; manutenzioni pianificate e a contatore; fine garanzia; scorta minima e scadenze; scadenze delle attività e il report mensile. Lo stesso livello non viene mai notificato due volte. Alcuni telefoni ritardano i processi in background; consentite Equipora nelle <strong>Impostazioni batteria</strong>.</p>
+<h3 id="altre-impostazioni">Altre impostazioni</h3>
+<ul><li><strong>Blocco app</strong>: all’avvio e dopo più di 1 minuto in background viene chiesto il blocco schermo o l’impronta.</li><li><strong>Valuta</strong>: TRY, EUR, USD, GBP (gli importi non vengono convertiti).</li><li><strong>Prefisso codice attrezzatura</strong> e <strong>Promemoria backup</strong>.</li></ul>
+<h2 id="versione-gratuita-e-pro">Versione gratuita e Pro</h2>
+<p>La versione gratuita ha tutte le funzioni; i limiti sono <strong>10 attrezzature</strong> e <strong>15 articoli di magazzino</strong>. Per averne di più ci sono due acquisti <strong>una tantum</strong> su Google Play:</p>
+<ul><li><strong>Pro 250</strong> — fino a <strong>250 attrezzature</strong>, articoli di magazzino illimitati.</li><li><strong>Pro Illimitato</strong> — nessun limite di attrezzature, articoli di magazzino illimitati.</li></ul>
+<p>Con Pro 250, <strong>Altro › Equipora Pro › Passa a illimitato</strong> vi porta a Illimitato pagando solo la differenza. Gli acquisti sono legati al vostro account Google e tornano su un nuovo telefono con <em>Ripristina acquisto</em>. Raggiunto un limite, modificare, creare report e ripristinare restano sempre possibili.</p>
+<h2 id="privacy-e-sicurezza">Privacy e sicurezza</h2>
+<ul><li>Nessun account; niente pubblicità, analisi o tracciamento. Senza team l’app non si collega ad alcun server.</li><li>In un team le registrazioni sono sincronizzate cifrate tramite Google Firebase e leggibili solo dai membri. Le regole del server impediscono ai visualizzatori di modificare.</li><li>Le etichette QR contengono solo un codice casuale.</li><li>Informativa sulla privacy: <a href="https://ynsmrby.github.io/privacy.html#equipora">ynsmrby.github.io/privacy.html</a></li></ul>
+<h2 id="domande-frequenti">Domande frequenti</h2>
+<p><strong>La taratura mostra «Senza scadenza».</strong> L’ultima registrazione non ha la prossima data. Apritela e inseritela; con un intervallo impostato la data viene proposta.</p>
+<p><strong>Non ricevo notifiche.</strong> Verificate che promemoria e permesso di notifica siano attivi, che l’attrezzatura non sia <em>Fuori servizio / Guasto / Dismesso</em> e consentite Equipora nelle impostazioni batteria.</p>
+<p><strong>Non riesco a eliminare una persona, un’ubicazione o una categoria.</strong> È ancora usata da un’attrezzatura. Spostate o ritirate prima le attrezzature; una persona può essere resa <em>Non attiva</em>.</p>
+<p><strong>Se perdo il telefono perdo i dati?</strong> Senza team né backup, sì. Attivate il backup automatico verso una cartella Drive o create un team.</p>
+<p><strong>Un collega non può modificare nulla.</strong> Il suo ruolo è probabilmente <em>Visualizzatore</em>; proprietario o amministratore possono renderlo <em>Membro</em>. I visualizzatori possono comunque segnalare guasti.</p>
+<p><strong>Un articolo non compare nel suggerimento d’ordine.</strong> Serve un <strong>Minimo</strong>; le quantità già ordinate sono considerate.</p>
+<p><strong>Il mio gestionale non legge l’esportazione Excel.</strong> Nell’importazione Excel / CSV del programma scegliete il foglio (es. <em>Movements</em>) e associate le colonne una volta; date aaaa-mm-gg, numeri con il punto.</p>
+<p><strong>Assistenza</strong> Domande: beydemir.technology@gmail.com</p>
+<a class="top" href="#top">Torna su ↑</a>
+</main>
+</div>
+</body>
+</html>

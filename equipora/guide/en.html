@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equipora User Guide</title>
+<meta name="description" content="Equipora keeps track of your equipment, calibrations, maintenance, custody and spare-parts stock in one Android app, and it works without internet. This guide w">
+<link rel="alternate" hreflang="en" href="en.html"><link rel="alternate" hreflang="tr" href="tr.html"><link rel="alternate" hreflang="de" href="de.html"><link rel="alternate" hreflang="fr" href="fr.html"><link rel="alternate" hreflang="it" href="it.html"><link rel="alternate" hreflang="ru" href="ru.html"><link rel="alternate" hreflang="ar" href="ar.html"><link rel="alternate" hreflang="ko" href="ko.html">
+<link rel="icon" href="../../assets/icons/equipora.png">
+<style>
+:root{--bg:#f5f4f1;--surface:#fff;--text:#1d2326;--muted:#5b6569;--primary:#0f5c69;--border:#e1e0dc;--note:#e7f1f2;--code:#eef0ef}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121617;--surface:#1b2123;--text:#e7ecec;--muted:#9aa6a8;--primary:#6cc5d3;--border:#2c3537;--note:#173036;--code:#242c2e}}
+:root[data-theme="dark"]{--bg:#121617;--surface:#1b2123;--text:#e7ecec;--muted:#9aa6a8;--primary:#6cc5d3;--border:#2c3537;--note:#173036;--code:#242c2e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--primary)}
+header{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5}
+.bar{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar img{width:36px;height:36px;border-radius:9px}
+.bar .name{font-weight:700;font-size:18px;margin-inline-end:auto}
+.bar select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.play{background:var(--primary);color:#fff;text-decoration:none;padding:7px 12px;border-radius:8px;font-weight:600;font-size:14px}
+@media (prefers-color-scheme:dark){.play{color:#0b1a1d}}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 64px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:32px}
+nav.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;font-size:14px}
+nav.toc summary{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 8px;font-weight:700;cursor:pointer;list-style:none}nav.toc summary::-webkit-details-marker{display:none}
+nav.toc ol{list-style:none;margin:0;padding:0}nav.toc li{margin:2px 0}
+nav.toc a{color:var(--text);text-decoration:none;display:block;padding:3px 8px;border-radius:6px}
+nav.toc a:hover{background:var(--note)}nav.toc ol ol{padding-inline-start:12px;font-size:13px}nav.toc ol ol a{color:var(--muted)}
+main{min-width:0}
+main h1{font-size:34px;line-height:1.2;margin:0 0 12px}
+main h2{font-size:24px;margin:44px 0 10px;padding-top:8px;border-top:1px solid var(--border)}
+main h3{font-size:18px;margin:28px 0 6px}
+main p,main li{max-width:78ch}
+.table{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;font-size:15px}
+th,td{padding:8px 12px;border-bottom:1px solid var(--border);text-align:start;vertical-align:top}
+th{background:var(--note)}
+.note{background:var(--note);border-inline-start:4px solid var(--primary);padding:10px 14px;border-radius:8px;margin:14px 0;max-width:78ch}
+label{position:relative}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em}
+.top{display:inline-block;margin-top:40px}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:16px}nav.toc{position:static;max-height:none;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px}nav.toc summary{margin:0;font-size:15px;color:var(--text);text-transform:none;letter-spacing:0}nav.toc summary::after{content:" ▾"}nav.toc details[open] summary{margin-bottom:8px}nav.toc ol ol{display:none}main h1{font-size:28px}.bar{gap:8px}.bar .name{font-size:16px}.play{padding:6px 10px;font-size:13px}.bar select{padding:5px 6px}}
+@media (max-width:520px){.play{display:none}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<img src="../../assets/icons/equipora.png" alt="">
+<span class="name">Equipora</span>
+<label><span class="sr">Language</span><select aria-label="Language" onchange="location.href=this.value"><option value="en.html" selected>English</option><option value="tr.html">Türkçe</option><option value="de.html">Deutsch</option><option value="fr.html">Français</option><option value="it.html">Italiano</option><option value="ru.html">Русский</option><option value="ar.html">العربية</option><option value="ko.html">한국어</option></select></label>
+<a class="play" href="https://play.google.com/store/apps/details?id=com.beydemirtechnology.equipora" rel="noopener">Get it on Google Play</a>
+</div></header>
+<div class="wrap">
+<nav class="toc" aria-label="Contents"><details id="tocd" open><summary>Contents</summary><ol><li><a href="#getting-started">Getting started</a><ol><li><a href="#installing-and-first-launch">Installing and first launch</a></li><li><a href="#language-and-theme">Language and theme</a></li><li><a href="#screen-layout">Screen layout</a></li></ol></li><li><a href="#equipment">Equipment</a><ol><li><a href="#adding-equipment">Adding equipment</a></li><li><a href="#statuses">Statuses</a></li><li><a href="#asset-detail">Asset detail</a></li><li><a href="#list-search-and-bulk-actions">List, search and bulk actions</a></li><li><a href="#deleting-and-the-trash">Deleting and the trash</a></li></ol></li><li><a href="#qr-labels-and-scanning">QR labels and scanning</a><ol><li><a href="#printing-labels">Printing labels</a></li><li><a href="#scanning">Scanning</a></li><li><a href="#using-old-labels-replacing-a-label">Using old labels, replacing a label</a></li></ol></li><li><a href="#calibration">Calibration</a><ol><li><a href="#recording-a-calibration">Recording a calibration</a></li><li><a href="#calibration-statuses">Calibration statuses</a></li><li><a href="#intermediate-checks-and-legal-inspections">Intermediate checks and legal inspections</a></li><li><a href="#sending-to-calibration">Sending to calibration</a></li><li><a href="#impact-assessment-and-drift">Impact assessment and drift</a></li><li><a href="#companies">Companies</a></li></ol></li><li><a href="#maintenance">Maintenance</a><ol><li><a href="#maintenance-record">Maintenance record</a></li><li><a href="#using-parts-from-stock">Using parts from stock</a></li><li><a href="#maintenance-kit">Maintenance kit</a></li><li><a href="#reporting-a-fault">Reporting a fault</a></li><li><a href="#downtime-mtbf-and-mttr">Downtime, MTBF and MTTR</a></li><li><a href="#meter-based-maintenance-and-checklists">Meter-based maintenance and checklists</a></li></ol></li><li><a href="#custody-locations-tasks-and-bookings">Custody, locations, tasks and bookings</a><ol><li><a href="#assigning-and-returning">Assigning and returning</a></li><li><a href="#locations-and-shelves">Locations and shelves</a></li><li><a href="#tasks">Tasks</a></li><li><a href="#bookings">Bookings</a></li><li><a href="#inventory-count">Inventory count</a></li></ol></li><li><a href="#stock-and-warehouse">Stock and warehouse</a><ol><li><a href="#stock-items">Stock items</a></li><li><a href="#receive-issue-transfer-count">Receive, issue, transfer, count</a></li><li><a href="#stock-count-per-shelf">Stock count per shelf</a></li><li><a href="#suppliers-order-suggestion-and-purchase-orders">Suppliers, order suggestion and purchase orders</a></li><li><a href="#stock-alerts-and-labels">Stock alerts and labels</a></li></ol></li><li><a href="#reports-and-export">Reports and export</a><ol><li><a href="#reports">Reports</a></li><li><a href="#audit-pack-calendar-monthly-report">Audit pack, calendar, monthly report</a></li><li><a href="#excel-export-all-data">Excel export (all data)</a></li><li><a href="#documents">Documents</a></li></ol></li><li><a href="#importing-from-excel">Importing from Excel</a></li><li><a href="#setting-up-a-team-and-working-together">Setting up a team and working together</a><ol><li><a href="#1-sign-in">1. Sign in</a></li><li><a href="#2-create-the-team-on-the-manager-s-phone">2. Create the team (on the manager's phone)</a></li><li><a href="#3-invite-people">3. Invite people</a></li><li><a href="#4-join-on-the-other-phones">4. Join (on the other phones)</a></li><li><a href="#roles">Roles</a></li><li><a href="#how-syncing-works">How syncing works</a></li><li><a href="#team-plan">Team plan</a></li><li><a href="#leaving-a-team-deleting-the-account">Leaving a team, deleting the account</a></li></ol></li><li><a href="#backup-and-changing-phones">Backup and changing phones</a><ol><li><a href="#manual-backup">Manual backup</a></li><li><a href="#automatic-backup">Automatic backup</a></li><li><a href="#restoring">Restoring</a></li><li><a href="#moving-to-a-new-phone">Moving to a new phone</a></li></ol></li><li><a href="#reminders-and-settings">Reminders and settings</a><ol><li><a href="#notifications">Notifications</a></li><li><a href="#other-settings">Other settings</a></li></ol></li><li><a href="#free-version-and-pro">Free version and Pro</a></li><li><a href="#privacy-and-security">Privacy and security</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ol></details></nav>
+<script>if(matchMedia("(max-width:860px)").matches){var d=document.getElementById("tocd");d.open=false;d.addEventListener("click",function(e){if(e.target.tagName==="A")d.open=false;});}</script>
+<main id="top">
+<h1>Equipora User Guide</h1>
+<p>Equipora keeps track of your equipment, calibrations, maintenance, custody and spare-parts stock in one Android app, and it works without internet. This guide walks you through everything step by step: from the first launch to teamwork, from stock and purchase orders to reports.</p>
+<aside class="note">Equipora <strong>records</strong> the calibrations done by your calibration provider; it does not calibrate an instrument or certify its accuracy.</aside>
+<h2 id="getting-started">Getting started</h2>
+<h3 id="installing-and-first-launch">Installing and first launch</h3>
+<ol><li>Install Equipora from Google Play. No account is needed.</li><li>On first launch, <strong>Create starter set</strong> adds ready-made categories (measuring instruments, test equipment, power tools, IT equipment, vehicles) and locations (head office, warehouse, quality control, production floor, field team, service unit). No sample equipment is added. You can also choose <strong>Start empty</strong>. Everything can be renamed or deleted later.</li><li>In <strong>More › Settings</strong>, set your business name, currency, equipment code prefix (e.g. <code>EQ-</code> → <code>EQ-0001</code>) and reminder time.</li></ol>
+<h3 id="language-and-theme">Language and theme</h3>
+<p>The app is available in English, Turkish, German, French, Italian, Russian, Arabic and Korean. Choose it in <strong>Settings › Language</strong>; on Android 13 and later you can also use the phone's <em>Settings › Apps › Equipora › Language</em>. In Arabic the screens are laid out right to left. <strong>Theme</strong>: System, Light or Dark.</p>
+<h3 id="screen-layout">Screen layout</h3>
+<p>The five tabs at the bottom:</p>
+<div class="table"><table><thead><tr><th>Tab</th><th>What you find</th></tr></thead><tbody><tr><td>Overview</td><td>Today's summary: overdue and upcoming calibrations, maintenance, fault reports, stock alerts, recent activity</td></tr><tr><td>Assets</td><td>All equipment; search, filters and bulk actions</td></tr><tr><td>Scan</td><td>QR / barcode scanner</td></tr><tr><td>Records</td><td>Calibration, maintenance and custody records</td></tr><tr><td>More</td><td>Reports, team, stock, companies, tasks, backup, settings and everything else</td></tr></tbody></table></div>
+<p>You can add the <strong>Equipora widget</strong> to your home screen (overdue, upcoming and maintenance counts). Long-press the app icon for the <strong>Scan label</strong> and <strong>Add asset</strong> shortcuts.</p>
+<h2 id="equipment">Equipment</h2>
+<h3 id="adding-equipment">Adding equipment</h3>
+<p><strong>Assets › +</strong> (or <em>Add first asset</em> on the Overview):</p>
+<ol><li><strong>Equipment name</strong> and <strong>Equipment code</strong> are required; the code is suggested automatically and must be unique.</li><li>Choose <strong>Category</strong>, <strong>Status</strong>, <strong>Location</strong> and <strong>Home slot</strong> (the shelf where it normally sits). <em>New category</em>, <em>New location</em> and <em>Add new status</em> at the bottom of the lists let you add one without leaving the form.</li><li>Brand, model, serial number, description, purchase date and price, supplier and warranty dates are optional.</li><li>If you turn on <strong>Requires calibration</strong>, enter the calibration interval (days, weeks, months or years), the acceptance criteria / tolerance, the intermediate check interval and the legal inspection period. Category defaults fill in automatically.</li><li>Take or choose a cover photo. More photos (up to 12) are added from the asset detail.</li><li><strong>How many to create</strong> makes up to 50 identical assets at once, with consecutive codes.</li></ol>
+<p>For an accessory or component, pick the main asset in <strong>Part of a set</strong>; components can be handed over together with the set.</p>
+<h3 id="statuses">Statuses</h3>
+<div class="table"><table><thead><tr><th>Status</th><th>Counts as active</th><th>Schedules</th></tr></thead><tbody><tr><td>In use, In storage, Under maintenance</td><td>Yes</td><td>Continue, reminders are sent</td></tr><tr><td>Out of service, Broken, Retired</td><td>No</td><td>Paused, no reminders</td></tr></tbody></table></div>
+<p><strong>Add your own status:</strong> with <strong>Add new status</strong> at the bottom of the status list you can define, for example, "At calibration" or "On rent", and choose which built-in status it behaves like. That choice decides whether the asset counts as active and whether reminders continue.</p>
+<h3 id="asset-detail">Asset detail</h3>
+<p>Tap an asset or scan its QR to open the detail: calibration status, location and custody, general information, set components, purchase and warranty, maintenance (with a failure and downtime summary), maintenance kit, tasks and bookings, photos, documents and activity history. The three tiles at the top are <strong>QR label</strong>, <strong>Assign / Return</strong> and <strong>Add record</strong> (calibration, intermediate check, legal inspection, maintenance). The top-right menu has change status, print label, copy and delete.</p>
+<p>If the last calibration <strong>Failed</strong>, a red warning appears at the top; one tap sets the asset to <em>Out of service</em>.</p>
+<h3 id="list-search-and-bulk-actions">List, search and bulk actions</h3>
+<p>Search the asset list by name, code or serial number and filter by status, category, location, calibration status, custody and warranty. Long-press a row to select several: change status, move, change category, print labels, send to calibration or delete them together.</p>
+<h3 id="deleting-and-the-trash">Deleting and the trash</h3>
+<p>Deleted assets and records go to <strong>More › Trash</strong>, where you can restore them or delete them permanently. The <strong>Undo</strong> right after deleting works too.</p>
+<h2 id="qr-labels-and-scanning">QR labels and scanning</h2>
+<h3 id="printing-labels">Printing labels</h3>
+<p><strong>More › Print QR labels</strong> or asset detail › menu › <strong>Print label</strong>:</p>
+<ul><li><strong>A4 · 3 × 8 (70 × 37 mm)</strong> standard label sheets or <strong>Single · 62 × 29 mm</strong> for label printers.</li><li><strong>Print calibration status</strong> adds the last and next calibration date and the certificate number to the label.</li><li>On a partly used A4 sheet you can skip the first labels.</li><li><strong>Share</strong> gives you a PDF, <strong>Print</strong> opens Android printing. Keep the scale at <em>100% / actual size</em>.</li></ul>
+<p>The QR only holds a random code; someone who scans the label cannot see any asset data.</p>
+<h3 id="scanning">Scanning</h3>
+<p>On the <strong>Scan</strong> tab, point the camera at a label and the asset opens. A manufacturer barcode is searched as a serial number. For an unknown label choose <strong>New asset with this label</strong> or <strong>Link to existing asset</strong>. Without a camera use <strong>Search by code</strong> (code, name or serial number). The same scanner recognises shelf labels and stock items.</p>
+<h3 id="using-old-labels-replacing-a-label">Using old labels, replacing a label</h3>
+<p>To use labels printed by another system: asset detail › <strong>QR label › Link an existing label</strong>, then scan the label. If a label is lost, print it again; if the old label must stop working, choose <strong>Issue new label</strong>.</p>
+<h2 id="calibration">Calibration</h2>
+<h3 id="recording-a-calibration">Recording a calibration</h3>
+<p>Asset detail › <strong>Add record › Calibration</strong>:</p>
+<ol><li>Date, <strong>Next calibration date</strong> (suggested from the interval) and <strong>Result</strong>: Passed, Failed, Conditional or Pending.</li><li>Certificate number, calibration company (matched to the company card automatically), <strong>As found</strong> condition (in / out of tolerance), whether it was adjusted, reference instrument and standard used, cost and notes.</li><li>For a <strong>Conditional</strong> result write the restriction (e.g. "only 0–100 mm"); it shows as a yellow band on the detail.</li><li>Optional <strong>Measurement results</strong> table (nominal, reading, tolerance, uncertainty) and a checklist.</li><li>Attach the PDF or a photo with <strong>Add certificate</strong>.</li></ol>
+<h3 id="calibration-statuses">Calibration statuses</h3>
+<div class="table"><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>Up to date</td><td>Next date is outside the warning period</td></tr><tr><td>X days left / Today</td><td>Next date is within one of the warning thresholds (default 30 / 15 / 7 days)</td></tr><tr><td>X days overdue</td><td>The next date has passed</td></tr><tr><td>Failed</td><td>Last result was <em>Failed</em></td></tr><tr><td>Result pending</td><td>Last result was <em>Pending</em></td></tr><tr><td>No due date</td><td>No next date was entered</td></tr><tr><td>Certificate missing</td><td>Result passed but there is neither a certificate number nor a file</td></tr></tbody></table></div>
+<h3 id="intermediate-checks-and-legal-inspections">Intermediate checks and legal inspections</h3>
+<p>Record an <strong>Intermediate check</strong> for verifications between calibrations and a <strong>Legal inspection</strong> for statutory periodic inspections such as weighing instruments. Each has its own schedule and reminders and does not change the calibration date. For legal inspections the period counts from the stamp year; Equipora suggests the end of February of the year after the period ends as the last application day.</p>
+<h3 id="sending-to-calibration">Sending to calibration</h3>
+<p><strong>More › Calibration shipments › +</strong>, or select several assets in the list › <em>Send to calibration</em>: enter the lab, the sending date and the expected return. When an instrument comes back, <strong>Record return</strong> in the shipment opens a calibration record; the shipment closes when everything has returned.</p>
+<h3 id="impact-assessment-and-drift">Impact assessment and drift</h3>
+<p>If an instrument fails calibration or arrives <em>out of tolerance</em>, an <strong>Impact assessment</strong> row appears on the detail: it lists who had the instrument and where during that period and the maintenance done; you write your assessment and close it. If measurement points were entered, a <strong>drift chart</strong> and an interval suggestion are shown.</p>
+<h3 id="companies">Companies</h3>
+<p><strong>More › Companies</strong>: keep calibration labs, service companies and suppliers with accreditation number and contact details. Records whose company name matches a card are linked automatically.</p>
+<h2 id="maintenance">Maintenance</h2>
+<h3 id="maintenance-record">Maintenance record</h3>
+<p>Asset detail › <strong>Add record › Maintenance</strong>: date, type (preventive, corrective, inspection, cleaning, repair, other), work done, service provider, technician, replaced parts, labour and parts cost, <strong>next maintenance date</strong> and attachments. A switch in the form sets the asset <em>Under maintenance</em>, or back to <em>In use</em> when the work is done. An asset with a next maintenance date is followed as planned maintenance and reminded.</p>
+<h3 id="using-parts-from-stock">Using parts from stock</h3>
+<p>In the maintenance form, <strong>Parts from stock › Add part from stock</strong> lets you choose a part and quantity; when the record is saved the parts are taken out of stock and the parts cost is suggested.</p>
+<h3 id="maintenance-kit">Maintenance kit</h3>
+<p>Asset detail › <strong>Maintenance kit</strong> › Add: define the parts and quantities used at every maintenance. The kit can be for <strong>This asset</strong> or for <strong>all assets in its category</strong>; an asset's own kit replaces the category kit. A new maintenance record fills in the kit parts from stock automatically. Assets with maintenance due soon whose kit is short of stock are flagged on the Overview.</p>
+<h3 id="reporting-a-fault">Reporting a fault</h3>
+<p>Asset detail › Maintenance section › <strong>Report fault</strong>: describe what is wrong; if the asset cannot work, turn on <strong>The asset cannot be used</strong> (its status becomes <em>Broken</em>). The report becomes an open maintenance task due today and shows with a red badge in Tasks, on the asset detail and on the Overview. In a team, people with the <strong>Viewer</strong> role can report faults too.</p>
+<p>The person who fixes it opens the task and taps <strong>Create maintenance record</strong>: the form opens as <em>Corrective</em>, with the report's text and the hours since the report as downtime; saving closes the task.</p>
+<h3 id="downtime-mtbf-and-mttr">Downtime, MTBF and MTTR</h3>
+<p>When the maintenance type is <em>Corrective</em> or <em>Repair</em>, a <strong>Failure and downtime</strong> section appears: enter the hours the asset could not be used and the cause. The asset detail and maintenance history show, for the last 12 months, the number of failures, total downtime, <strong>MTBF</strong> (mean time between failures), <strong>MTTR</strong> (mean time to repair) and <strong>availability %</strong>. <strong>Reports › Failures and downtime</strong> gives the same figures per asset.</p>
+<h3 id="meter-based-maintenance-and-checklists">Meter-based maintenance and checklists</h3>
+<p>Set a <strong>meter unit</strong> (hours, km, cycles) and a service interval on the asset and enter readings; you are reminded when the last 10% of the interval starts and when it is passed. In <strong>More › Checklists</strong> define step lists per category; they are ticked in the maintenance and calibration forms.</p>
+<h2 id="custody-locations-tasks-and-bookings">Custody, locations, tasks and bookings</h2>
+<h3 id="assigning-and-returning">Assigning and returning</h3>
+<p>Asset detail › <strong>Assign</strong>: person, date, optional new location, condition and a finger <strong>signature</strong>. After saving you can share the <strong>Custody record</strong> PDF. To take it back use <strong>Return</strong>: date, return location, condition and signature; a return record is produced. Manage people in <strong>More › People</strong>; instead of deleting someone who left, make them <em>Inactive</em>.</p>
+<h3 id="locations-and-shelves">Locations and shelves</h3>
+<p><strong>More › Locations</strong>: create nested places such as building › room › shelf › bin and give each a code and kind. Print <strong>shelf labels</strong> from the location screen. Scanning a shelf label opens the equipment and stock on that shelf; <strong>Put away here</strong> lets you scan asset labels one after another to move them all to that shelf. Assets away from their <em>Home slot</em> are flagged.</p>
+<h3 id="tasks">Tasks</h3>
+<p><strong>More › Tasks</strong>: who does what by when. A task can be linked to an asset; it is completed automatically when a matching record is saved for that asset. You are reminded 3 days before the due date and when it passes. In a team, the <strong>Mine</strong> filter shows tasks assigned to you.</p>
+<h3 id="bookings">Bookings</h3>
+<p>Asset detail › <strong>Book</strong>: plan who has which instrument on which dates. Overlapping bookings are refused; assigning an asset that someone else booked shows a warning.</p>
+<h3 id="inventory-count">Inventory count</h3>
+<p><strong>More › Inventory count</strong>: start a count for a location (with its sub-locations) or the whole inventory and scan labels one after another. The result lists expected, found, missing, unexpected and unknown labels; you can move the unexpected ones to that location with one tap and share the result as CSV or PDF.</p>
+<h2 id="stock-and-warehouse">Stock and warehouse</h2>
+<h3 id="stock-items">Stock items</h3>
+<p><strong>More › Stock › +</strong>: name, stock code (automatic), unit (pcs, kg, m, l…), product barcode, category, <strong>Minimum</strong>, <strong>Reorder quantity</strong>, unit cost, <strong>Supplier</strong> and the supplier's item code, <strong>Track lots and expiry</strong>. The free version allows 15 stock items.</p>
+<h3 id="receive-issue-transfer-count">Receive, issue, transfer, count</h3>
+<p>On the item screen:</p>
+<ul><li><strong>Receive</strong>: quantity, shelf, lot and expiry date (required with lot tracking), unit price, delivery note number.</li><li><strong>Issue</strong>: source shelf and lot (the earliest expiry is suggested first), quantity, <strong>Reason</strong> (use, scrap / waste, sale, return to supplier, other) and who received it.</li><li><strong>Transfer</strong>: from shelf to shelf.</li><li><strong>Count</strong>: enter the actual quantity on that shelf and lot; the difference is recorded.</li></ul>
+<p>The <strong>Use</strong> section on the item screen shows what was used in the last 90 days, the daily average, <strong>about how many days the stock lasts</strong>, scrap and what is on order.</p>
+<h3 id="stock-count-per-shelf">Stock count per shelf</h3>
+<p>Location screen › <strong>Stock count</strong>: the items on that shelf and below are listed with their recorded quantities; type what you counted, empty lines stay unchanged. The scanner at the top jumps to the line of a scanned product barcode or stock label.</p>
+<h3 id="suppliers-order-suggestion-and-purchase-orders">Suppliers, order suggestion and purchase orders</h3>
+<ol><li>In <strong>Companies</strong>, open the company and turn on <strong>Supplier of parts / consumables</strong>; choose the supplier on the stock item.</li><li>When items drop to their minimum, the stock list shows an <strong>Order suggestion</strong> banner. Tap <strong>Show</strong>: items are grouped by supplier, quantities already on order are counted, and a quantity is suggested (the reorder quantity, else enough to reach twice the minimum). Tap <strong>Create draft order</strong>.</li><li>In the order, add or change items, set the expected date and tap <strong>Mark as ordered</strong>. Send it to the supplier as PDF or Excel with the share icon.</li><li>When goods arrive, tap <strong>Receive</strong> on the line: quantity, shelf, lot and price. Partial deliveries show as <em>Partly received</em>; once everything arrived the order becomes <em>Received</em>.</li></ol>
+<h3 id="stock-alerts-and-labels">Stock alerts and labels</h3>
+<p>Items at their minimum and lots near or past expiry trigger notifications and show on the Overview. For items without a barcode, print a <strong>Stock label</strong> with the QR icon on the item screen.</p>
+<h2 id="reports-and-export">Reports and export</h2>
+<h3 id="reports">Reports</h3>
+<p><strong>More › Reports</strong>: key numbers at the top and the last 12 months' indicators (on-time calibration rate, failure rate, monthly cost). The report filter (date range, location, category) applies to every report. Each report is shared as <strong>PDF, CSV, Excel</strong> or printed.</p>
+<div class="table"><table><thead><tr><th>Group</th><th>Reports</th></tr></thead><tbody><tr><td>Equipment</td><td>All assets, by category, by location, custody list, equipment costs</td></tr><tr><td>Calibration</td><td>Upcoming, overdue</td></tr><tr><td>Maintenance</td><td>Maintenance history, failures and downtime</td></tr><tr><td>Stock</td><td>Stock status (stock at a past date when an end date is set), movements, below minimum, expiry, consumption and cover, dead stock, scrap</td></tr></tbody></table></div>
+<h3 id="audit-pack-calendar-monthly-report">Audit pack, calendar, monthly report</h3>
+<ul><li><strong>Audit pack</strong>: equipment register (ISO 9001 7.1.5), overdue calibrations, calibration records, company list and certificate files in one ZIP.</li><li><strong>Add due dates to a calendar</strong>: the next 12 months' calibration, intermediate check, legal inspection and maintenance dates as an <code>.ics</code> file for Google Calendar or Outlook.</li><li><strong>Monthly status report</strong>: when switched on, a PDF with overdue and upcoming work and last month's counts and costs is created on the 1st of every month with a notification; <em>Create report now</em> makes one right away.</li></ul>
+<h3 id="excel-export-all-data">Excel export (all data)</h3>
+<p><strong>Reports › Excel export (all data)</strong> or Stock › menu: one .xlsx file with the sheets <em>About, Items, Stock, Movements, Suppliers, PurchaseOrders, Assets, Maintenance</em>. Column names are fixed and in English, dates are yyyy-mm-dd, numbers use a dot and no thousands separator. That way the Excel import of any ERP, accounting or BI program (SAP, Odoo, QuickBooks, Power BI, DİA, Logo, Mikro…) maps the columns once.</p>
+<h3 id="documents">Documents</h3>
+<p><strong>More › Documents</strong>: every certificate, document and photo in one list; filter by type and date and share the selected ones as a ZIP.</p>
+<h2 id="importing-from-excel">Importing from Excel</h2>
+<ul><li><strong>Equipment</strong>: <em>More › Import from Excel / CSV</em>. Get the template with <em>Share an example template</em> or save your own list as CSV. Match the columns (suggested from the headers), review the rows to add, skip and fix in the preview, and tap <strong>Import</strong>. Existing assets are never changed, so a corrected file can be imported again safely.</li><li><strong>Stock</strong>: <em>Stock › menu › Import stock</em>: items and opening quantities (shelf code, lot, expiry).</li><li><strong>Calibration history</strong>: <em>More › Import calibration history</em>: old calibration records are matched by equipment code.</li></ul>
+<p>Dates such as <code>15.01.2026</code>, <code>2026-01-15</code> and Excel date numbers are read; the separator can be a comma, semicolon or tab.</p>
+<h2 id="setting-up-a-team-and-working-together">Setting up a team and working together</h2>
+<p>A team lets several phones use the same inventory. <strong>Until you set up a team, no data leaves your phone.</strong></p>
+<h3 id="1-sign-in">1. Sign in</h3>
+<p><strong>More › Team</strong>: <strong>Continue with Google</strong>, or with e-mail (e-mail and a password of at least 6 characters; <em>No account yet? Create one</em>, <em>Forgot password</em>).</p>
+<h3 id="2-create-the-team-on-the-manager-s-phone">2. Create the team (on the manager's phone)</h3>
+<p><strong>Create a team</strong> › type the team name. You become the <strong>Owner</strong>, and all records on this phone are uploaded to the team.</p>
+<h3 id="3-invite-people">3. Invite people</h3>
+<p><strong>Invite people</strong> › choose a role › <strong>Create invite code</strong> › <strong>Share code</strong> (WhatsApp, e-mail…). The code has 8 characters and is valid for 7 days and up to 10 people.</p>
+<h3 id="4-join-on-the-other-phones">4. Join (on the other phones)</h3>
+<p>The other person installs Equipora, signs in under <strong>More › Team</strong> and taps <strong>Join with an invite code</strong> › enters the code. The team's records come down to the phone.</p>
+<h3 id="roles">Roles</h3>
+<div class="table"><table><thead><tr><th>Role</th><th>Sees</th><th>Changes</th><th>Invites</th><th>Reports faults</th></tr></thead><tbody><tr><td>Owner</td><td>✓</td><td>✓</td><td>admin, member, viewer</td><td>✓</td></tr><tr><td>Admin</td><td>✓</td><td>✓</td><td>member, viewer</td><td>✓</td></tr><tr><td>Member</td><td>✓</td><td>✓</td><td>—</td><td>✓</td></tr><tr><td>Viewer</td><td>✓</td><td>—</td><td>—</td><td>✓</td></tr></tbody></table></div>
+<p>The owner and admins can change members' roles and remove people; the owner can hand the team over to someone else.</p>
+<h3 id="how-syncing-works">How syncing works</h3>
+<ul><li>While the app is open, syncing runs by itself: a teammate's change reaches your phone within seconds, and yours are sent within seconds. With the app closed, the phone syncs about every 15 minutes. You don't need to press <strong>Sync now</strong>, though you can at any time. Without internet nothing is lost; changes wait.</li><li>Team members are added to <strong>People</strong> automatically, so they can be picked straight away when you <strong>Assign</strong> equipment. Someone already entered by hand with the same e-mail is not added twice.</li><li>If the same record is changed on two phones, the latest change wins. History such as calibrations and stock movements is only ever added, so two people issuing stock at the same time never overwrite each other.</li><li>If two phones gave the same equipment code to different assets, the one created first keeps it; the other gets a new code and you are told.</li><li>The asset detail shows who changed it last. If your e-mail matches a person record, the Overview lists the assets <strong>Assigned to me</strong>.</li><li>Photos and certificate files do not sync yet; only the records do.</li></ul>
+<h3 id="team-plan">Team plan</h3>
+<p>A team is <strong>free for up to 2 people</strong>. Larger teams need a Google Play subscription under <strong>Team › Team plan</strong> (when the plan is on sale, it shows there with its price). If a subscription ends, nothing is deleted; the team becomes read-only.</p>
+<h3 id="leaving-a-team-deleting-the-account">Leaving a team, deleting the account</h3>
+<p>Members tap <strong>Leave team</strong>; the owner (when alone) taps <strong>Close team</strong>. Records stay on the phone. After leaving, <strong>Delete account</strong> removes the account permanently.</p>
+<h2 id="backup-and-changing-phones">Backup and changing phones</h2>
+<h3 id="manual-backup">Manual backup</h3>
+<p><strong>More › Backup &amp; restore › Back up</strong>: all records, settings and optionally photos and documents in one file. With <strong>Protect with a password</strong> the file is encrypted with AES-256; if you forget the password the backup cannot be opened. Keep the backup with <strong>Share</strong> (e-mail, Drive) or <strong>Save</strong>.</p>
+<h3 id="automatic-backup">Automatic backup</h3>
+<p>Turn on <strong>Weekly automatic backup</strong> and choose a Google Drive or OneDrive folder with <strong>Also copy to a folder</strong>. The last 3 backups are kept on the phone and in the folder.</p>
+<h3 id="restoring">Restoring</h3>
+<p><strong>Choose backup file</strong> › preview › method: <strong>Add new records only</strong>, <strong>Review matching assets</strong> or <strong>Replace all data</strong> (a safety copy is taken first). If anything goes wrong, nothing is changed.</p>
+<h3 id="moving-to-a-new-phone">Moving to a new phone</h3>
+<ol><li>On the old phone, make a backup including photos (or use the automatic backup folder).</li><li>Install Equipora on the new phone and choose <strong>Restore from backup</strong>.</li><li>Get Pro back with <strong>More › Equipora Pro › Restore purchase</strong> using the same Google account.</li><li>If you are in a team, just sign in with the same account on the new phone; the records come down from the team.</li></ol>
+<aside class="note">Android's automatic backup is off for Equipora. Always make a backup before uninstalling the app.</aside>
+<h2 id="reminders-and-settings">Reminders and settings</h2>
+<h3 id="notifications">Notifications</h3>
+<p>Turn on <strong>Settings › Reminders</strong> and allow notifications. The warning thresholds (default 30 / 15 / 7 days) and the daily check time can be changed. You are notified about upcoming, overdue and failed calibrations, intermediate checks and legal inspections; planned and meter-based maintenance; warranty end; minimum stock and expiry; task due dates; and the monthly report. The same level is never notified twice. Some phones delay background work to save battery; allow Equipora in <strong>Battery settings</strong>.</p>
+<h3 id="other-settings">Other settings</h3>
+<ul><li><strong>App lock</strong>: the phone's screen lock or fingerprint is asked at launch and after more than 1 minute in the background.</li><li><strong>Currency</strong>: TRY, EUR, USD, GBP (amounts are not converted).</li><li><strong>Equipment code prefix</strong> and <strong>Backup reminder</strong>.</li></ul>
+<h2 id="free-version-and-pro">Free version and Pro</h2>
+<p>The free version has every feature; the limits are <strong>10 assets</strong> and <strong>15 stock items</strong>. For more there are two <strong>one-time</strong> options on Google Play:</p>
+<ul><li><strong>Pro 250</strong> — up to <strong>250 assets</strong>, unlimited stock items.</li><li><strong>Pro Unlimited</strong> — no asset limit, unlimited stock items.</li></ul>
+<p>If you have Pro 250, <strong>More › Equipora Pro › Upgrade to unlimited</strong> moves you to Unlimited for just the price difference. Purchases belong to your Google account and come back on a new phone with <em>Restore purchase</em>. When a limit is reached, editing existing records, reports and restoring backups always stay available.</p>
+<h2 id="privacy-and-security">Privacy and security</h2>
+<ul><li>No account needed; no ads, analytics or tracking. Until you set up a team the app does not connect to any server.</li><li>In a team, records are synced encrypted through Google Firebase so team members can share them, and only team members can read them. Server rules stop viewers from changing anything.</li><li>QR labels only hold a random code.</li><li>Privacy policy: <a href="https://ynsmrby.github.io/privacy.html#equipora">ynsmrby.github.io/privacy.html</a></li></ul>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<p><strong>Calibration shows "No due date".</strong> The last record has no next date. Open the record and enter it; if the asset has an interval, the date is suggested automatically.</p>
+<p><strong>I get no notifications.</strong> Check that reminders and the notification permission are on, that the asset is not <em>Out of service / Broken / Retired</em>, and allow Equipora in the battery settings.</p>
+<p><strong>I cannot delete a person, location or category.</strong> It is still used by an asset. Move or return those assets first; instead of deleting a person you can make them <em>Inactive</em>.</p>
+<p><strong>Will I lose my data if I lose my phone?</strong> Without a team or backup, yes. Turn on the automatic backup with a Drive folder, or set up a team.</p>
+<p><strong>A team mate cannot change anything.</strong> Their role is probably <em>Viewer</em>; the owner or an admin can make them <em>Member</em>. Viewers can still report faults.</p>
+<p><strong>An item does not appear in the order suggestion.</strong> The item needs a <strong>Minimum</strong>; quantities already on order are taken into account.</p>
+<p><strong>My accounting program does not read the Excel export.</strong> In the program's Excel / CSV import, choose the sheet (e.g. <em>Movements</em>) and map the columns once; dates are yyyy-mm-dd and numbers use a dot.</p>
+<p><strong>Support</strong> Questions: beydemir.technology@gmail.com</p>
+<a class="top" href="#top">Back to top ↑</a>
+</main>
+</div>
+</body>
+</html>

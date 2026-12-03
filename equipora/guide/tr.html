@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equipora Kullanım Rehberi</title>
+<meta name="description" content="Equipora; ekipman, kalibrasyon, bakım, zimmet ve yedek parça stoğunu tek bir Android uygulamasında, internet olmadan da çalışarak takip eder. Bu rehber ilk kuru">
+<link rel="alternate" hreflang="en" href="en.html"><link rel="alternate" hreflang="tr" href="tr.html"><link rel="alternate" hreflang="de" href="de.html"><link rel="alternate" hreflang="fr" href="fr.html"><link rel="alternate" hreflang="it" href="it.html"><link rel="alternate" hreflang="ru" href="ru.html"><link rel="alternate" hreflang="ar" href="ar.html"><link rel="alternate" hreflang="ko" href="ko.html">
+<link rel="icon" href="../../assets/icons/equipora.png">
+<style>
+:root{--bg:#f5f4f1;--surface:#fff;--text:#1d2326;--muted:#5b6569;--primary:#0f5c69;--border:#e1e0dc;--note:#e7f1f2;--code:#eef0ef}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121617;--surface:#1b2123;--text:#e7ecec;--muted:#9aa6a8;--primary:#6cc5d3;--border:#2c3537;--note:#173036;--code:#242c2e}}
+:root[data-theme="dark"]{--bg:#121617;--surface:#1b2123;--text:#e7ecec;--muted:#9aa6a8;--primary:#6cc5d3;--border:#2c3537;--note:#173036;--code:#242c2e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--primary)}
+header{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5}
+.bar{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar img{width:36px;height:36px;border-radius:9px}
+.bar .name{font-weight:700;font-size:18px;margin-inline-end:auto}
+.bar select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.play{background:var(--primary);color:#fff;text-decoration:none;padding:7px 12px;border-radius:8px;font-weight:600;font-size:14px}
+@media (prefers-color-scheme:dark){.play{color:#0b1a1d}}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 64px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:32px}
+nav.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;font-size:14px}
+nav.toc summary{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 8px;font-weight:700;cursor:pointer;list-style:none}nav.toc summary::-webkit-details-marker{display:none}
+nav.toc ol{list-style:none;margin:0;padding:0}nav.toc li{margin:2px 0}
+nav.toc a{color:var(--text);text-decoration:none;display:block;padding:3px 8px;border-radius:6px}
+nav.toc a:hover{background:var(--note)}nav.toc ol ol{padding-inline-start:12px;font-size:13px}nav.toc ol ol a{color:var(--muted)}
+main{min-width:0}
+main h1{font-size:34px;line-height:1.2;margin:0 0 12px}
+main h2{font-size:24px;margin:44px 0 10px;padding-top:8px;border-top:1px solid var(--border)}
+main h3{font-size:18px;margin:28px 0 6px}
+main p,main li{max-width:78ch}
+.table{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;font-size:15px}
+th,td{padding:8px 12px;border-bottom:1px solid var(--border);text-align:start;vertical-align:top}
+th{background:var(--note)}
+.note{background:var(--note);border-inline-start:4px solid var(--primary);padding:10px 14px;border-radius:8px;margin:14px 0;max-width:78ch}
+label{position:relative}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em}
+.top{display:inline-block;margin-top:40px}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:16px}nav.toc{position:static;max-height:none;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px}nav.toc summary{margin:0;font-size:15px;color:var(--text);text-transform:none;letter-spacing:0}nav.toc summary::after{content:" ▾"}nav.toc details[open] summary{margin-bottom:8px}nav.toc ol ol{display:none}main h1{font-size:28px}.bar{gap:8px}.bar .name{font-size:16px}.play{padding:6px 10px;font-size:13px}.bar select{padding:5px 6px}}
+@media (max-width:520px){.play{display:none}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<img src="../../assets/icons/equipora.png" alt="">
+<span class="name">Equipora</span>
+<label><span class="sr">Dil</span><select aria-label="Dil" onchange="location.href=this.value"><option value="en.html">English</option><option value="tr.html" selected>Türkçe</option><option value="de.html">Deutsch</option><option value="fr.html">Français</option><option value="it.html">Italiano</option><option value="ru.html">Русский</option><option value="ar.html">العربية</option><option value="ko.html">한국어</option></select></label>
+<a class="play" href="https://play.google.com/store/apps/details?id=com.beydemirtechnology.equipora" rel="noopener">Google Play'den indir</a>
+</div></header>
+<div class="wrap">
+<nav class="toc" aria-label="İçindekiler"><details id="tocd" open><summary>İçindekiler</summary><ol><li><a href="#baslarken">Başlarken</a><ol><li><a href="#kurulum-ve-ilk-acılıs">Kurulum ve ilk açılış</a></li><li><a href="#dil-ve-tema">Dil ve tema</a></li><li><a href="#ekran-duzeni">Ekran düzeni</a></li></ol></li><li><a href="#ekipman">Ekipman</a><ol><li><a href="#ekipman-eklemek">Ekipman eklemek</a></li><li><a href="#durumlar">Durumlar</a></li><li><a href="#ekipman-detayı">Ekipman detayı</a></li><li><a href="#liste-arama-ve-toplu-islemler">Liste, arama ve toplu işlemler</a></li><li><a href="#silme-ve-cop-kutusu">Silme ve çöp kutusu</a></li></ol></li><li><a href="#qr-etiketler-ve-tarama">QR etiketler ve tarama</a><ol><li><a href="#etiket-yazdırmak">Etiket yazdırmak</a></li><li><a href="#taramak">Taramak</a></li><li><a href="#eski-etiketleri-kullanmak-etiket-yenilemek">Eski etiketleri kullanmak, etiket yenilemek</a></li></ol></li><li><a href="#kalibrasyon">Kalibrasyon</a><ol><li><a href="#kalibrasyon-kaydı">Kalibrasyon kaydı</a></li><li><a href="#kalibrasyon-durumları">Kalibrasyon durumları</a></li><li><a href="#ara-kontrol-ve-yasal-muayene">Ara kontrol ve yasal muayene</a></li><li><a href="#kalibrasyona-gonderme">Kalibrasyona gönderme</a></li><li><a href="#etki-degerlendirmesi-ve-sapma">Etki değerlendirmesi ve sapma</a></li><li><a href="#firmalar">Firmalar</a></li></ol></li><li><a href="#bakım">Bakım</a><ol><li><a href="#bakım-kaydı">Bakım kaydı</a></li><li><a href="#stoktan-parca-kullanmak">Stoktan parça kullanmak</a></li><li><a href="#bakım-kiti">Bakım kiti</a></li><li><a href="#arıza-bildirimi">Arıza bildirimi</a></li><li><a href="#durus-suresi-mtbf-ve-mttr">Duruş süresi, MTBF ve MTTR</a></li><li><a href="#sayac-bazlı-bakım-ve-kontrol-listeleri">Sayaç bazlı bakım ve kontrol listeleri</a></li></ol></li><li><a href="#zimmet-lokasyon-gorev-ve-rezervasyon">Zimmet, lokasyon, görev ve rezervasyon</a><ol><li><a href="#zimmetlemek-ve-iade-almak">Zimmetlemek ve iade almak</a></li><li><a href="#lokasyonlar-ve-raflar">Lokasyonlar ve raflar</a></li><li><a href="#gorevler">Görevler</a></li><li><a href="#rezervasyonlar">Rezervasyonlar</a></li><li><a href="#envanter-sayımı">Envanter sayımı</a></li></ol></li><li><a href="#stok-ve-depo">Stok ve depo</a><ol><li><a href="#stok-kalemi">Stok kalemi</a></li><li><a href="#giris-cıkıs-transfer-sayım">Giriş, çıkış, transfer, sayım</a></li><li><a href="#raf-bazında-stok-sayımı">Raf bazında stok sayımı</a></li><li><a href="#tedarikci-siparis-onerisi-ve-siparisler">Tedarikçi, sipariş önerisi ve siparişler</a></li><li><a href="#stok-uyarıları-ve-etiketler">Stok uyarıları ve etiketler</a></li></ol></li><li><a href="#raporlar-ve-dısa-aktarma">Raporlar ve dışa aktarma</a><ol><li><a href="#raporlar">Raporlar</a></li><li><a href="#denetim-paketi-takvim-aylık-rapor">Denetim paketi, takvim, aylık rapor</a></li><li><a href="#excel-e-aktar-tum-veriler">Excel'e aktar (tüm veriler)</a></li><li><a href="#belgeler">Belgeler</a></li></ol></li><li><a href="#excel-den-ice-aktarma">Excel'den içe aktarma</a></li><li><a href="#ekip-kurmak-ve-birlikte-calısmak">Ekip kurmak ve birlikte çalışmak</a><ol><li><a href="#1-giris-yapın">1. Giriş yapın</a></li><li><a href="#2-ekip-olusturun-yonetici-telefonu">2. Ekip oluşturun (yönetici telefonu)</a></li><li><a href="#3-kisileri-davet-edin">3. Kişileri davet edin</a></li><li><a href="#4-ekibe-katılın-diger-telefonlar">4. Ekibe katılın (diğer telefonlar)</a></li><li><a href="#roller">Roller</a></li><li><a href="#esitleme-nasıl-calısır">Eşitleme nasıl çalışır?</a></li><li><a href="#ekip-planı">Ekip planı</a></li><li><a href="#ekipten-ayrılmak-hesabı-silmek">Ekipten ayrılmak, hesabı silmek</a></li></ol></li><li><a href="#yedekleme-ve-telefon-degistirme">Yedekleme ve telefon değiştirme</a><ol><li><a href="#elle-yedek">Elle yedek</a></li><li><a href="#otomatik-yedek">Otomatik yedek</a></li><li><a href="#geri-yukleme">Geri yükleme</a></li><li><a href="#yeni-telefona-gecmek">Yeni telefona geçmek</a></li></ol></li><li><a href="#hatırlatmalar-ve-ayarlar">Hatırlatmalar ve ayarlar</a><ol><li><a href="#bildirimler">Bildirimler</a></li><li><a href="#diger-ayarlar">Diğer ayarlar</a></li></ol></li><li><a href="#ucretsiz-surum-ve-pro">Ücretsiz sürüm ve Pro</a></li><li><a href="#gizlilik-ve-guvenlik">Gizlilik ve güvenlik</a></li><li><a href="#sık-sorulan-sorular">Sık sorulan sorular</a></li></ol></details></nav>
+<script>if(matchMedia("(max-width:860px)").matches){var d=document.getElementById("tocd");d.open=false;d.addEventListener("click",function(e){if(e.target.tagName==="A")d.open=false;});}</script>
+<main id="top">
+<h1>Equipora Kullanım Rehberi</h1>
+<p>Equipora; ekipman, kalibrasyon, bakım, zimmet ve yedek parça stoğunu tek bir Android uygulamasında, internet olmadan da çalışarak takip eder. Bu rehber ilk kurulumdan ekip çalışmasına, stok ve siparişten raporlara kadar her şeyi adım adım anlatır.</p>
+<aside class="note">Equipora, kalibrasyon sağlayıcınızın yaptığı kalibrasyonları <strong>kaydeder</strong>; cihazı kalibre etmez veya doğruluğunu onaylamaz.</aside>
+<h2 id="baslarken">Başlarken</h2>
+<h3 id="kurulum-ve-ilk-acılıs">Kurulum ve ilk açılış</h3>
+<ol><li>Equipora'yı Google Play'den indirin. Hesap açmanız gerekmez.</li><li>İlk açılışta <strong>Başlangıç setini oluştur</strong> ile hazır kategoriler (ölçüm cihazları, test ekipmanları, el aletleri, bilgi işlem, araçlar) ve lokasyonlar (merkez ofis, depo, kalite kontrol, üretim alanı, saha ekibi, servis birimi) oluşturulur; örnek ekipman eklenmez. İsterseniz <strong>Boş başla</strong> deyin. Hepsi sonradan değiştirilebilir.</li><li><strong>Daha fazla › Ayarlar</strong>'dan işletme adınızı, para biriminizi, ekipman kodu önekinizi (ör. <code>EQ-</code> → <code>EQ-0001</code>) ve hatırlatma saatini ayarlayın.</li></ol>
+<h3 id="dil-ve-tema">Dil ve tema</h3>
+<p>Uygulama Türkçe, İngilizce, Almanca, Fransızca, İtalyanca, Rusça, Arapça ve Korece kullanılabilir. <strong>Ayarlar › Dil</strong>'den seçin; Android 13 ve üzerinde telefonun <em>Ayarlar › Uygulamalar › Equipora › Dil</em> ekranından da değiştirilebilir. Arapçada ekran sağdan sola düzenlenir. <strong>Tema</strong>: Sistem, Açık veya Koyu.</p>
+<h3 id="ekran-duzeni">Ekran düzeni</h3>
+<p>Alttaki beş sekme:</p>
+<div class="table"><table><thead><tr><th>Sekme</th><th>Ne var?</th></tr></thead><tbody><tr><td>Panel</td><td>Günün özeti: gecikmiş ve yaklaşan kalibrasyonlar, bakımlar, arıza bildirimleri, stok uyarıları, son işlemler</td></tr><tr><td>Ekipman</td><td>Tüm ekipmanlar; arama, filtre ve toplu işlemler</td></tr><tr><td>Tara</td><td>QR / barkod tarayıcı</td></tr><tr><td>Kayıtlar</td><td>Kalibrasyon, bakım ve zimmet kayıtları</td></tr><tr><td>Daha fazla</td><td>Raporlar, ekip, stok, firmalar, görevler, yedekleme, ayarlar ve diğer her şey</td></tr></tbody></table></div>
+<p>Ana ekrana <strong>Equipora widget</strong>'ı ekleyebilirsiniz (gecikmiş, yaklaşan ve bakım sayıları). Uygulama simgesine basılı tutunca <strong>Etiket tara</strong> ve <strong>Ekipman ekle</strong> kısayolları çıkar.</p>
+<h2 id="ekipman">Ekipman</h2>
+<h3 id="ekipman-eklemek">Ekipman eklemek</h3>
+<p><strong>Ekipman › +</strong> (veya Panel'deki <em>İlk ekipmanı ekle</em>):</p>
+<ol><li><strong>Ekipman adı</strong> ve <strong>ekipman kodu</strong> zorunludur; kod otomatik önerilir ve benzersiz olmalıdır.</li><li><strong>Kategori</strong>, <strong>Durum</strong>, <strong>Lokasyon</strong> ve <strong>Yuvası</strong> (normalde durduğu raf) seçin. Listelerin altındaki <em>Yeni kategori</em>, <em>Yeni lokasyon</em> ve <em>Yeni durum ekle</em> ile formdan çıkmadan ekleme yapılır.</li><li>Marka, model, seri numarası, açıklama, satın alma tarihi ve fiyatı, tedarikçi, garanti başlangıç ve bitiş tarihleri isteğe bağlıdır.</li><li><strong>Kalibrasyon gerekli</strong> anahtarını açarsanız kalibrasyon aralığını (gün, hafta, ay veya yıl), kabul kriterini / toleransı, ara kontrol aralığını ve yasal muayene periyodunu girin. Kategoride varsayılan tanımlıysa kendiliğinden gelir.</li><li>Kapak fotoğrafı çekin veya seçin. Diğer fotoğraflar (en fazla 12) ekipman detayından eklenir.</li><li><strong>Kaç adet oluşturulsun</strong> ile aynı bilgilere sahip 50'ye kadar ekipmanı sıradaki kodlarla tek seferde oluşturabilirsiniz.</li></ol>
+<p>Bir aksesuar veya bileşen için <strong>Bir setin parçası</strong> alanında ana ekipmanı seçin; set zimmetlenirken bileşenler de birlikte zimmetlenebilir.</p>
+<h3 id="durumlar">Durumlar</h3>
+<div class="table"><table><thead><tr><th>Durum</th><th>Aktif sayılır</th><th>Takvimler</th></tr></thead><tbody><tr><td>Kullanımda, Depoda, Bakımda</td><td>Evet</td><td>Sürer, hatırlatılır</td></tr><tr><td>Hizmet dışı, Arızalı, Emekli</td><td>Hayır</td><td>Askıya alınır, hatırlatma gelmez</td></tr></tbody></table></div>
+<p><strong>Kendi durumunuzu ekleyin:</strong> Durum listesinin altındaki <strong>Yeni durum ekle</strong> ile örneğin "Kalibrasyonda" ya da "Kirada" tanımlayın ve hangi yerleşik durum gibi davranacağını seçin. Bu seçim, ekipmanın aktif sayılıp sayılmayacağını ve hatırlatmaların sürüp sürmeyeceğini belirler.</p>
+<h3 id="ekipman-detayı">Ekipman detayı</h3>
+<p>Bir ekipmana dokununca veya QR'ını okutunca detay açılır: kalibrasyon durumu, konum ve zimmet, genel bilgiler, set bileşenleri, satın alma ve garanti, bakım (arıza ve duruş özetiyle), bakım kiti, görevler ve rezervasyonlar, fotoğraflar, belgeler ve işlem geçmişi. Üstteki üç kutu: <strong>QR etiket</strong>, <strong>Zimmetle / İade al</strong> ve <strong>Kayıt ekle</strong> (kalibrasyon, ara kontrol, yasal muayene, bakım). Sağ üstteki menüde durum değiştirme, etiket yazdırma, kopyalama ve silme vardır.</p>
+<p>Son kalibrasyonu <strong>Kaldı</strong> olan cihazda en üstte kırmızı uyarı görünür; tek dokunuşla <em>Hizmet dışı</em> yapılabilir.</p>
+<h3 id="liste-arama-ve-toplu-islemler">Liste, arama ve toplu işlemler</h3>
+<p>Ekipman listesinde ada, koda, seri numarasına göre arayın; durum, kategori, lokasyon, kalibrasyon durumu, zimmet ve garanti filtrelerini kullanın. Bir satıra basılı tutarak çoklu seçime geçin: toplu durum değiştirme, taşıma, kategori değiştirme, etiket yazdırma, kalibrasyona gönderme veya silme.</p>
+<h3 id="silme-ve-cop-kutusu">Silme ve çöp kutusu</h3>
+<p>Silinen ekipman ve kayıtlar <strong>Daha fazla › Çöp kutusu</strong>'na gider; oradan geri alınabilir ya da kalıcı olarak silinebilir. Silmeden hemen sonra çıkan <strong>Geri al</strong> da işe yarar.</p>
+<h2 id="qr-etiketler-ve-tarama">QR etiketler ve tarama</h2>
+<h3 id="etiket-yazdırmak">Etiket yazdırmak</h3>
+<p><strong>Daha fazla › QR etiket yazdır</strong> veya ekipman detayı › menü › <strong>Etiket yazdır</strong>:</p>
+<ul><li><strong>A4 · 3 × 8 (70 × 37 mm)</strong> standart etiket kâğıdı ya da <strong>Tekli · 62 × 29 mm</strong> etiket yazıcısı.</li><li><strong>Kalibrasyon durumunu yazdır</strong>: etikete son ve sonraki kalibrasyon tarihi ile sertifika numarası eklenir.</li><li>Kısmen kullanılmış A4 sayfada baştaki etiketleri atlayabilirsiniz.</li><li><strong>Paylaş</strong> PDF verir, <strong>Yazdır</strong> Android yazdırma ekranını açar. Ölçeği <em>%100 / gerçek boyut</em> bırakın.</li></ul>
+<p>QR'da yalnızca rastgele bir kod vardır; etiketi okutan başka biri ekipman bilgisini göremez.</p>
+<h3 id="taramak">Taramak</h3>
+<p><strong>Tara</strong> sekmesinde kamerayı etikete tutun; ekipman açılır. Üretici barkodu okutulursa seri numarası olarak aranır. Kayıtlı olmayan bir etiket için <strong>Bu etiketle yeni ekipman</strong> veya <strong>Mevcut ekipmana bağla</strong> seçilir. Kamera yoksa <strong>Kodla ara</strong> ile kod, ad veya seri numarasıyla arayın. Aynı tarayıcı raf etiketlerini ve stok kalemlerini de tanır.</p>
+<h3 id="eski-etiketleri-kullanmak-etiket-yenilemek">Eski etiketleri kullanmak, etiket yenilemek</h3>
+<p>Başka sistemden kalma basılı etiketleri kullanmak için: ekipman detayı › <strong>QR etiket › Mevcut etiketi bağla</strong>, sonra etiketi okutun. Etiket kaybolduysa yeniden yazdırın; eski etiketin çalışmamasını istiyorsanız <strong>Yeni etiket oluştur</strong> deyin.</p>
+<h2 id="kalibrasyon">Kalibrasyon</h2>
+<h3 id="kalibrasyon-kaydı">Kalibrasyon kaydı</h3>
+<p>Ekipman detayı › <strong>Kayıt ekle › Kalibrasyon</strong>:</p>
+<ol><li>Tarih, <strong>sonraki kalibrasyon tarihi</strong> (aralıktan otomatik önerilir) ve <strong>sonuç</strong>: Geçti, Kaldı, Şartlı veya Beklemede.</li><li>Sertifika numarası, kalibrasyon firması (firma kartıyla otomatik eşleşir), <strong>bulunduğu gibi</strong> durum (tolerans içinde / dışında), ayar yapıldı mı, kullanılan referans cihaz ve standart, maliyet, notlar.</li><li><strong>Şartlı</strong> sonuçta kullanım sınırını yazın (ör. "yalnızca 0–100 mm"); detayda sarı bant olarak görünür.</li><li>İsteğe bağlı <strong>ölçüm sonuçları</strong> tablosu (nominal, okunan, tolerans, belirsizlik) ve kontrol listesi.</li><li><strong>Sertifika ekle</strong> ile PDF veya fotoğraf ekleyin.</li></ol>
+<h3 id="kalibrasyon-durumları">Kalibrasyon durumları</h3>
+<div class="table"><table><thead><tr><th>Durum</th><th>Anlamı</th></tr></thead><tbody><tr><td>Güncel</td><td>Sonraki tarih uyarı süresinin dışında</td></tr><tr><td>X gün kaldı / Bugün</td><td>Sonraki tarih uyarı eşiklerinden birinin içinde (varsayılan 30 / 15 / 7 gün)</td></tr><tr><td>X gün gecikti</td><td>Sonraki tarih geçti</td></tr><tr><td>Başarısız</td><td>Son sonuç <em>Kaldı</em></td></tr><tr><td>Sonuç bekleniyor</td><td>Son sonuç <em>Beklemede</em></td></tr><tr><td>Tarih belirlenmemiş</td><td>Sonraki tarih girilmemiş</td></tr><tr><td>Sertifika eksik</td><td>Sonuç geçti ama sertifika numarası da dosyası da yok</td></tr></tbody></table></div>
+<h3 id="ara-kontrol-ve-yasal-muayene">Ara kontrol ve yasal muayene</h3>
+<p>Kalibrasyonlar arasındaki doğrulamalar için <strong>Ara kontrol</strong>, tartı aletleri gibi yasal periyodik muayeneler için <strong>Yasal muayene</strong> kaydı girin. Her birinin kendi takvimi ve hatırlatması vardır, kalibrasyon tarihini değiştirmez. Yasal muayenede süre damga yılından sayılır; Equipora son başvuru günü olarak sürenin dolduğu yılı izleyen yılın Şubat sonunu önerir.</p>
+<h3 id="kalibrasyona-gonderme">Kalibrasyona gönderme</h3>
+<p><strong>Daha fazla › Kalibrasyon gönderileri › +</strong> veya listede çoklu seçim › <em>Kalibrasyona gönder</em>: laboratuvarı, gönderim ve beklenen dönüş tarihini girin. Cihaz döndüğünde gönderide <strong>Dönüşü kaydet</strong> ile kalibrasyon kaydı açılır; tüm cihazlar dönünce gönderi kapanır.</p>
+<h3 id="etki-degerlendirmesi-ve-sapma">Etki değerlendirmesi ve sapma</h3>
+<p>Bir cihaz kalibrasyondan kalırsa veya <em>tolerans dışında</em> geldiyse detayda <strong>Etki değerlendirmesi</strong> satırı çıkar: o dönemde cihazın kimde ve nerede olduğunu, yapılan bakımları listeler; değerlendirme notunuzu yazıp kapatırsınız. Ölçüm noktaları girildiyse <strong>sapma grafiği</strong> ve aralık önerisi görünür.</p>
+<h3 id="firmalar">Firmalar</h3>
+<p><strong>Daha fazla › Firmalar</strong>: kalibrasyon laboratuvarlarını, servis firmalarını ve tedarikçileri akreditasyon numarası ve iletişim bilgisiyle tutun. Kayıtlardaki firma adı kartla eşleşince otomatik bağlanır.</p>
+<h2 id="bakım">Bakım</h2>
+<h3 id="bakım-kaydı">Bakım kaydı</h3>
+<p>Ekipman detayı › <strong>Kayıt ekle › Bakım</strong>: tarih, tür (önleyici, düzeltici, kontrol, temizlik, onarım, diğer), yapılan işlem, servis sağlayıcı, teknisyen, değişen parçalar, işçilik ve parça maliyeti, <strong>sonraki bakım tarihi</strong> ve ekler. Formdaki anahtarla ekipmanı <em>Bakımda</em> yapabilir veya bakım bitince <em>Kullanımda</em>'ya döndürebilirsiniz. Sonraki bakım tarihi girilen ekipman planlı bakım takibine girer ve hatırlatılır.</p>
+<h3 id="stoktan-parca-kullanmak">Stoktan parça kullanmak</h3>
+<p>Bakım formunda <strong>Kullanılan parçalar (stoktan) › Ekle</strong> ile parça ve miktarı seçin; kayıt kaydedilince parçalar stoktan düşer ve parça maliyeti önerilir.</p>
+<h3 id="bakım-kiti">Bakım kiti</h3>
+<p>Ekipman detayı › <strong>Bakım kiti</strong> › Ekle: her bakımda kullanılan parçaları ve miktarlarını tanımlayın. Kit <strong>bu ekipman</strong> için ya da <strong>kategorideki tüm ekipmanlar</strong> için olabilir; ekipmanın kendi kiti varsa kategori kiti kullanılmaz. Yeni bakım kaydında kit parçaları stoktan otomatik doldurulur. Bakımı yaklaşan ve kiti stokta eksik ekipmanlar Panel'de uyarılır.</p>
+<h3 id="arıza-bildirimi">Arıza bildirimi</h3>
+<p>Ekipman detayı › Bakım bölümü › <strong>Arıza bildir</strong>: ne olduğunu yazın; ekipman çalışmıyorsa <strong>Ekipman kullanılamıyor</strong>'u açın (durum <em>Arızalı</em> olur). Bildirim bugün tarihli açık bir bakım görevi olarak Görevler'de, ekipman detayında ve Panel'de kırmızı rozetle görünür. Ekipte <strong>izleyici</strong> rolündekiler de arıza bildirebilir.</p>
+<p>Arızayı gideren kişi görevi açıp <strong>Bakım kaydı aç</strong> der: form <em>Düzeltici</em> türle, bildirimin metniyle ve bildirimden bu yana geçen saatle dolu gelir; kaydedince görev kapanır.</p>
+<h3 id="durus-suresi-mtbf-ve-mttr">Duruş süresi, MTBF ve MTTR</h3>
+<p>Bakım türü <em>Düzeltici</em> veya <em>Onarım</em> olduğunda <strong>Arıza ve duruş</strong> bölümü açılır: ekipmanın kullanılamadığı saati ve arıza nedenini girin. Ekipman detayında ve bakım geçmişinde son 12 ay için arıza sayısı, toplam duruş, <strong>MTBF</strong> (arızalar arası ortalama süre), <strong>MTTR</strong> (ortalama onarım süresi) ve <strong>kullanılabilirlik %</strong> hesaplanır. <strong>Raporlar › Arıza ve duruş</strong> ekipman başına aynı değerleri verir.</p>
+<h3 id="sayac-bazlı-bakım-ve-kontrol-listeleri">Sayaç bazlı bakım ve kontrol listeleri</h3>
+<p>Ekipmanda <strong>sayaç birimi</strong> (saat, km, çevrim) ve <strong>bakım aralığı</strong> tanımlayın, okumaları girin; aralığın son %10'una girince ve aşınca hatırlatılırsınız. <strong>Daha fazla › Kontrol listeleri</strong>'nde kategori için adım listeleri tanımlayın; bakım ve kalibrasyon formunda işaretlenir.</p>
+<h2 id="zimmet-lokasyon-gorev-ve-rezervasyon">Zimmet, lokasyon, görev ve rezervasyon</h2>
+<h3 id="zimmetlemek-ve-iade-almak">Zimmetlemek ve iade almak</h3>
+<p>Ekipman detayı › <strong>Zimmetle</strong>: kişi, teslim tarihi, isteğe bağlı yeni lokasyon, teslim durumu ve parmakla <strong>imza</strong>. Kaydedince <strong>Zimmet tutanağı</strong> PDF'i paylaşılabilir. Geri alırken <strong>İade al</strong>: tarih, iade lokasyonu, durum ve imza; <em>İade tutanağı</em> üretilir. Kişileri <strong>Daha fazla › Personel</strong>'den yönetin; ayrılan personeli silmek yerine <em>Pasif</em> yapın.</p>
+<h3 id="lokasyonlar-ve-raflar">Lokasyonlar ve raflar</h3>
+<p><strong>Daha fazla › Lokasyonlar</strong>: bina › oda › raf › göz gibi iç içe yerler oluşturun, her birine kod ve tür verin. Lokasyon ekranından <strong>raf etiketi</strong> yazdırılır. Raf etiketini okutunca o rafın ekipmanları ve stoğu açılır; <strong>Buraya yerleştir</strong> ile ekipman etiketlerini art arda okutarak hepsini o rafa taşırsınız. Ekipmanın <em>Yuvası</em> dışında olanlar ayrıca işaretlenir.</p>
+<h3 id="gorevler">Görevler</h3>
+<p><strong>Daha fazla › Görevler</strong>: kim, neyi, hangi tarihe kadar yapacak. Görev bir ekipmana bağlanabilir; o ekipmana uygun kayıt girilince görev kendiliğinden tamamlanır. Son tarihe 3 gün kala ve tarih geçince hatırlatılır. Ekipteyken <strong>Benim</strong> filtresi size atananları gösterir.</p>
+<h3 id="rezervasyonlar">Rezervasyonlar</h3>
+<p>Ekipman detayı › <strong>Rezerve et</strong>: hangi cihazın hangi tarihlerde kimde olacağını planlayın. Çakışan rezervasyon kabul edilmez; zimmet sırasında başkasının rezervasyonu varsa uyarı çıkar.</p>
+<h3 id="envanter-sayımı">Envanter sayımı</h3>
+<p><strong>Daha fazla › Envanter sayımı</strong>: bir lokasyon (alt lokasyonlarıyla) veya tüm envanter için sayım başlatın, etiketleri art arda okutun. Sonuçta beklenen, bulunan, eksik, beklenmeyen ve kayıtsız etiketler listelenir; beklenmeyenleri tek dokunuşla o lokasyona taşıyabilir, sonucu CSV veya PDF olarak paylaşabilirsiniz.</p>
+<h2 id="stok-ve-depo">Stok ve depo</h2>
+<h3 id="stok-kalemi">Stok kalemi</h3>
+<p><strong>Daha fazla › Stok › +</strong>: ad, stok kodu (otomatik), birim (adet, kg, m, lt…), ürün barkodu, kategori, <strong>en az</strong> miktar, <strong>sipariş miktarı</strong>, birim maliyet, <strong>tedarikçi</strong> ve tedarikçi ürün kodu, <strong>lot ve son kullanma takibi</strong>. Ücretsiz sürümde 15 stok kalemi kullanılabilir.</p>
+<h3 id="giris-cıkıs-transfer-sayım">Giriş, çıkış, transfer, sayım</h3>
+<p>Kalem ekranında:</p>
+<ul><li><strong>Giriş</strong>: miktar, raf, lot ve son kullanma tarihi (lot takibinde zorunlu), birim fiyat, irsaliye numarası.</li><li><strong>Çıkış</strong>: kaynak raf ve lot (son kullanma tarihi en yakın olan önce önerilir), miktar, <strong>neden</strong> (kullanım, fire / hurda, satış, tedarikçiye iade, diğer) ve kime verildiği.</li><li><strong>Transfer</strong>: raftan rafa.</li><li><strong>Sayım</strong>: o raf ve lottaki gerçek miktarı girin, fark kaydedilir.</li></ul>
+<p>Kalem ekranındaki <strong>Tüketim</strong> bölümü son 90 günde çıkan miktarı, günlük ortalamayı, stokun <strong>yaklaşık kaç gün yeteceğini</strong>, fireyi ve siparişte olanı gösterir.</p>
+<h3 id="raf-bazında-stok-sayımı">Raf bazında stok sayımı</h3>
+<p>Lokasyon ekranı › <strong>Stok sayımı</strong>: o raf ve altındaki kalemler kayıtlı miktarlarıyla listelenir; saydığınızı yazın, boş bıraktıklarınız değişmez. Üstteki tarayıcıyla ürün barkodunu veya stok etiketini okutunca ilgili satıra gidilir.</p>
+<h3 id="tedarikci-siparis-onerisi-ve-siparisler">Tedarikçi, sipariş önerisi ve siparişler</h3>
+<ol><li><strong>Firmalar</strong>'da firmayı açıp <strong>Parça / sarf tedarikçisi</strong>'ni işaretleyin; stok kaleminde tedarikçiyi seçin.</li><li>Minimum altına inen kalemler için stok listesinde <strong>sipariş önerisi</strong> uyarısı çıkar. <strong>Göster</strong> deyin: kalemler tedarikçiye göre gruplanır, siparişte olanlar düşülür, miktar önerilir (sipariş miktarı, yoksa minimumun iki katına tamamlayan miktar). <strong>Taslak sipariş oluştur</strong>.</li><li>Siparişte kalem ekleyip değiştirin, beklenen tarihi girin ve <strong>Sipariş verildi olarak işaretle</strong>. Paylaş simgesiyle siparişi PDF veya Excel olarak tedarikçiye gönderin.</li><li>Mal gelince satırdaki <strong>Mal kabul</strong>: miktar, raf, lot ve fiyat. Kısmi teslimatlar <em>Kısmen geldi</em> görünür; hepsi gelince sipariş <em>Teslim alındı</em> olur.</li></ol>
+<h3 id="stok-uyarıları-ve-etiketler">Stok uyarıları ve etiketler</h3>
+<p>En az miktara inen kalemler ve son kullanma tarihi yaklaşan veya geçen lotlar için bildirim gelir ve Panel'de görünür. Barkodu olmayan kalemler için kalem ekranındaki QR simgesiyle <strong>stok etiketi</strong> basın.</p>
+<h2 id="raporlar-ve-dısa-aktarma">Raporlar ve dışa aktarma</h2>
+<h3 id="raporlar">Raporlar</h3>
+<p><strong>Daha fazla › Raporlar</strong>: üstte özet sayılar ve son 12 ayın göstergeleri (zamanında kalibrasyon oranı, başarısız oranı, aylık maliyet). Rapor filtresi (tarih aralığı, lokasyon, kategori) bütün raporlara uygulanır. Her rapor <strong>PDF, CSV, Excel</strong> olarak paylaşılır veya yazdırılır.</p>
+<div class="table"><table><thead><tr><th>Grup</th><th>Raporlar</th></tr></thead><tbody><tr><td>Ekipman</td><td>Tüm ekipmanlar, kategoriye göre, lokasyona göre, personel zimmet listesi, ekipman maliyetleri</td></tr><tr><td>Kalibrasyon</td><td>Yaklaşan, gecikmiş</td></tr><tr><td>Bakım</td><td>Bakım geçmişi, arıza ve duruş</td></tr><tr><td>Stok</td><td>Stok durumu (bitiş tarihi verilirse o günün stoğu), hareketler, minimum altı, son kullanma, tüketim ve yeterlilik, hareketsiz stok, fire / hurda</td></tr></tbody></table></div>
+<h3 id="denetim-paketi-takvim-aylık-rapor">Denetim paketi, takvim, aylık rapor</h3>
+<ul><li><strong>Denetim paketi</strong>: ekipman sicili (ISO 9001 7.1.5), gecikmiş kalibrasyonlar, kalibrasyon kayıtları, firma listesi ve sertifika dosyaları tek ZIP'te.</li><li><strong>Tarihleri takvime aktar</strong>: önümüzdeki 12 ayın kalibrasyon, ara kontrol, yasal muayene ve bakım tarihleri <code>.ics</code> dosyası olarak; Google Takvim veya Outlook'a eklenir.</li><li><strong>Aylık durum raporu</strong>: anahtarı açarsanız her ayın 1’inde gecikmiş ve yaklaşan işleri, geçen ayın sayı ve maliyetlerini içeren bir PDF hazırlanır ve bildirim gelir; <em>Raporu şimdi oluştur</em> ile hemen alınabilir.</li></ul>
+<h3 id="excel-e-aktar-tum-veriler">Excel'e aktar (tüm veriler)</h3>
+<p><strong>Raporlar › Excel'e aktar (tüm veriler)</strong> veya Stok › menü: tek bir .xlsx dosyasında <em>About, Items, Stock, Movements, Suppliers, PurchaseOrders, Assets, Maintenance</em> sayfaları. Sütun adları sabit ve İngilizcedir, tarihler yyyy-aa-gg, sayılar noktalı ve binlik ayırıcısızdır. Böylece DİA, Logo, Mikro, SAP, Odoo, QuickBooks veya Power BI gibi programların Excel içe aktarma ekranında sütunlar bir kez eşlenir.</p>
+<h3 id="belgeler">Belgeler</h3>
+<p><strong>Daha fazla › Belgeler</strong>: tüm sertifika, belge ve fotoğraflar tek listede; türe ve tarihe göre süzülür, seçilenler ZIP olarak paylaşılır.</p>
+<h2 id="excel-den-ice-aktarma">Excel'den içe aktarma</h2>
+<ul><li><strong>Ekipman</strong>: <em>Daha fazla › Excel / CSV'den içe aktar</em>. <em>Örnek şablonu paylaş</em> ile şablonu alın veya kendi listenizi CSV olarak kaydedin. Sütunları eşleştirin (başlıklardan otomatik önerilir), önizlemede eklenecek, atlanacak ve sorunlu satırları görün, <strong>İçe aktar</strong> deyin. Mevcut ekipmanlar değiştirilmez; aynı dosya güvenle yeniden aktarılabilir.</li><li><strong>Stok</strong>: <em>Stok › menü › Stok içe aktar</em>: kalemler ve açılış miktarları (raf kodu, lot, son kullanma).</li><li><strong>Kalibrasyon geçmişi</strong>: <em>Daha fazla › Kalibrasyon geçmişini içe aktar</em>: eski kalibrasyon kayıtları ekipman koduyla eşleşir.</li></ul>
+<p>Tarihler <code>15.01.2026</code>, <code>2026-01-15</code> ve Excel tarih sayıları olarak okunur; ayırıcı virgül, noktalı virgül veya sekme olabilir.</p>
+<h2 id="ekip-kurmak-ve-birlikte-calısmak">Ekip kurmak ve birlikte çalışmak</h2>
+<p>Ekip, aynı envanteri birden çok telefondan kullanmanızı sağlar. <strong>Ekip kurmadıkça hiçbir veri telefondan çıkmaz.</strong></p>
+<h3 id="1-giris-yapın">1. Giriş yapın</h3>
+<p><strong>Daha fazla › Ekip</strong>: <strong>Google ile devam et</strong> veya <strong>E-posta ile</strong> (e-posta ve en az 6 karakterlik parola; <em>Hesabınız yok mu? Oluşturun</em>, <em>Parolamı unuttum</em>).</p>
+<h3 id="2-ekip-olusturun-yonetici-telefonu">2. Ekip oluşturun (yönetici telefonu)</h3>
+<p><strong>Ekip oluştur</strong> › ekip adını yazın. Siz <strong>sahip</strong> olursunuz ve bu telefondaki tüm kayıtlar ekibe yüklenir.</p>
+<h3 id="3-kisileri-davet-edin">3. Kişileri davet edin</h3>
+<p><strong>Kişi davet et</strong> › rolü seçin › <strong>Davet kodu oluştur</strong> › <strong>Kodu paylaş</strong> (WhatsApp, e-posta…). Kod 8 karakterlidir, 7 gün ve en fazla 10 kişi için geçerlidir.</p>
+<h3 id="4-ekibe-katılın-diger-telefonlar">4. Ekibe katılın (diğer telefonlar)</h3>
+<p>Diğer kişi Equipora'yı kurar, <strong>Daha fazla › Ekip</strong>'ten giriş yapar ve <strong>Davet koduyla katıl</strong> › kodu girer. Ekibin kayıtları telefona iner.</p>
+<h3 id="roller">Roller</h3>
+<div class="table"><table><thead><tr><th>Rol</th><th>Görür</th><th>Değiştirir</th><th>Davet eder</th><th>Arıza bildirir</th></tr></thead><tbody><tr><td>Sahip</td><td>✓</td><td>✓</td><td>yönetici, üye, izleyici</td><td>✓</td></tr><tr><td>Yönetici</td><td>✓</td><td>✓</td><td>üye, izleyici</td><td>✓</td></tr><tr><td>Üye</td><td>✓</td><td>✓</td><td>—</td><td>✓</td></tr><tr><td>İzleyici</td><td>✓</td><td>—</td><td>—</td><td>✓</td></tr></tbody></table></div>
+<p>Sahip ve yönetici üyelerin rolünü değiştirebilir, kişiyi ekipten çıkarabilir; sahip ekibi başka birine devredebilir.</p>
+<h3 id="esitleme-nasıl-calısır">Eşitleme nasıl çalışır?</h3>
+<ul><li>Uygulama açıkken eşitleme kendiliğinden çalışır: ekip arkadaşınızın yaptığı değişiklik birkaç saniye içinde telefonunuza gelir, sizin değişiklikleriniz de birkaç saniye içinde gönderilir. Uygulama kapalıyken telefon yaklaşık 15 dakikada bir eşitler. <strong>Şimdi eşitle</strong> düğmesine basmanız gerekmez; yine de istediğiniz an kullanabilirsiniz. İnternet yoksa değişiklikler kaybolmaz, bekler.</li><li>Ekip üyeleri <strong>Personel</strong> listesine kendiliğinden eklenir, böylece <strong>Zimmetle</strong> ekranında doğrudan seçilebilirler. Aynı e-postayla elle girilmiş bir kişi varsa yenisi eklenmez.</li><li>Aynı kayıt iki telefonda değiştirilirse son yapılan değişiklik geçerli olur. Kalibrasyon ve stok hareketleri gibi geçmiş kayıtları yalnızca eklenir; iki kişinin aynı anda yaptığı stok çıkışları birbirini ezmez.</li><li>İki telefon aynı ekipman koduna farklı ekipman verdiyse önce oluşturulan kodu korur, diğeri yeni bir kod alır ve bildirilir.</li><li>Ekipman detayında kaydı en son kimin değiştirdiği görünür. E-postanız bir personel kaydıyla eşleşiyorsa Panel'de <strong>Bana zimmetli</strong> ekipmanlarınız listelenir.</li><li>Fotoğraf ve sertifika dosyaları şimdilik eşitlenmez; yalnızca kayıtlar eşitlenir.</li></ul>
+<h3 id="ekip-planı">Ekip planı</h3>
+<p>Ekip <strong>2 kişiye kadar ücretsizdir</strong>. Daha büyük ekipler için <strong>Ekip › Ekip planı</strong>'ndan Google Play aboneliği alınır (plan satıştaysa ekranda fiyatıyla görünür). Abonelik biterse kayıtlar silinmez, ekip salt okunur olur.</p>
+<h3 id="ekipten-ayrılmak-hesabı-silmek">Ekipten ayrılmak, hesabı silmek</h3>
+<p>Üyeler <strong>Ekipten ayrıl</strong>, sahip (tek başına kaldığında) <strong>Ekibi kapat</strong> der; kayıtlar telefonda kalır. Ekipten çıktıktan sonra <strong>Hesabı sil</strong> ile hesap kalıcı olarak silinir.</p>
+<h2 id="yedekleme-ve-telefon-degistirme">Yedekleme ve telefon değiştirme</h2>
+<h3 id="elle-yedek">Elle yedek</h3>
+<p><strong>Daha fazla › Yedekleme ve geri yükleme › Yedekle</strong>: tüm kayıtlar, ayarlar ve isteğe bağlı fotoğraf ve belgeler tek dosyada. <strong>Parola ile koru</strong> açılırsa dosya AES-256 ile şifrelenir; parolayı unutursanız yedek açılamaz. Yedeği <strong>Paylaş</strong> (e-posta, Drive) veya <strong>Kaydet</strong> ile saklayın.</p>
+<h3 id="otomatik-yedek">Otomatik yedek</h3>
+<p><strong>Haftalık otomatik yedek</strong>'i açın ve <strong>Bir klasöre de kopyala</strong> ile Google Drive veya OneDrive klasörü seçin. Telefonda ve klasörde son 3 yedek tutulur.</p>
+<h3 id="geri-yukleme">Geri yükleme</h3>
+<p><strong>Yedek dosyası seç</strong> › önizleme › yöntem: <strong>Yalnızca yeni kayıtları ekle</strong>, <strong>Eşleşen ekipmanları gözden geçir</strong> veya <strong>Tüm verileri değiştir</strong> (öncesinde otomatik güvenlik kopyası alınır). Hata olursa hiçbir şey değişmez.</p>
+<h3 id="yeni-telefona-gecmek">Yeni telefona geçmek</h3>
+<ol><li>Eski telefonda fotoğraflar dahil yedek alın (veya otomatik yedek klasörünü kullanın).</li><li>Yeni telefona Equipora'yı kurun, <strong>Yedekten geri yükle</strong>'yi seçin.</li><li>Pro'yu <strong>Daha fazla › Equipora Pro › Satın alımı geri yükle</strong> ile aynı Google hesabından geri getirin.</li><li>Ekipteyseniz yeni telefonda aynı hesapla giriş yapmanız yeterli; kayıtlar ekipten iner.</li></ol>
+<aside class="note">Android'in otomatik yedeği kapalıdır. Uygulamayı kaldırmadan önce mutlaka yedek alın.</aside>
+<h2 id="hatırlatmalar-ve-ayarlar">Hatırlatmalar ve ayarlar</h2>
+<h3 id="bildirimler">Bildirimler</h3>
+<p><strong>Ayarlar › Hatırlatmalar</strong>'ı açın, bildirim iznini verin. Uyarı eşikleri (varsayılan 30 / 15 / 7 gün) ve günlük kontrol saati ayarlanabilir. Bildirim gelen durumlar: yaklaşan, gecikmiş ve başarısız kalibrasyon, ara kontrol ve yasal muayene; planlı ve sayaç bazlı bakım; garanti bitişi; minimum stok ve son kullanma; görev tarihleri; aylık rapor. Aynı seviye için tekrar bildirim gelmez. Bazı telefonlar pil tasarrufu için arka plan işlerini geciktirir; <strong>Pil ayarları</strong>'ndan Equipora'ya izin verin.</p>
+<h3 id="diger-ayarlar">Diğer ayarlar</h3>
+<ul><li><strong>Uygulama kilidi</strong>: açılışta ve 1 dakikadan uzun arka planda kalınca telefonun ekran kilidi veya parmak izi sorulur.</li><li><strong>Para birimi</strong>: TRY, EUR, USD, GBP (tutarlar dönüştürülmez).</li><li><strong>Ekipman kodu öneki</strong> ve <strong>yedek hatırlatması</strong>.</li></ul>
+<h2 id="ucretsiz-surum-ve-pro">Ücretsiz sürüm ve Pro</h2>
+<p>Ücretsiz sürümde tüm özellikler açıktır; sınırlar <strong>10 ekipman</strong> ve <strong>15 stok kalemi</strong>dir. Daha fazlası için Google Play'den <strong>tek seferlik</strong> iki seçenek vardır:</p>
+<ul><li><strong>Pro 250</strong> — en fazla <strong>250 ekipman</strong>, sınırsız stok kalemi.</li><li><strong>Pro Sınırsız</strong> — ekipman sınırı yok, sınırsız stok kalemi.</li></ul>
+<p>Pro 250 aldıysanız sınıra yaklaştığınızda <strong>Daha fazla › Equipora Pro › Sınırsıza yükselt</strong> ile yalnızca aradaki farkı ödeyerek Sınırsız'a geçersiniz. Satın alma Google hesabınıza bağlıdır, yeni telefonda <em>Satın alımı geri yükle</em> ile gelir. Sınır dolduğunda mevcut kayıtları düzenlemek, rapor almak ve yedekten geri yüklemek her zaman serbesttir.</p>
+<h2 id="gizlilik-ve-guvenlik">Gizlilik ve güvenlik</h2>
+<ul><li>Hesap gerekmez; reklam, analiz veya takip yoktur. Ekip kurmadıkça uygulama hiçbir sunucuya bağlanmaz.</li><li>Ekip kullanıldığında kayıtlar ekip üyeleriyle paylaşılmak için Google Firebase üzerinden şifreli olarak eşitlenir ve yalnızca ekip üyeleri okuyabilir. Sunucudaki kurallar izleyicinin değişiklik yapmasını engeller.</li><li>QR etiketlerde yalnızca rastgele bir kod vardır.</li><li>Gizlilik politikası: <a href="https://ynsmrby.github.io/privacy.html#equipora">ynsmrby.github.io/privacy.html</a></li></ul>
+<h2 id="sık-sorulan-sorular">Sık sorulan sorular</h2>
+<p><strong>Kalibrasyon "Tarih belirlenmemiş" görünüyor.</strong> Son kayıtta sonraki tarih boş. Kaydı açıp tarihi girin; ekipmana aralık tanımlarsanız tarih otomatik önerilir.</p>
+<p><strong>Bildirim gelmiyor.</strong> Hatırlatmaların ve bildirim izninin açık olduğunu, ekipmanın <em>Hizmet dışı / Arızalı / Emekli</em> olmadığını kontrol edin ve pil ayarlarından Equipora'ya izin verin.</p>
+<p><strong>Bir kişiyi, lokasyonu veya kategoriyi silemiyorum.</strong> Hâlâ bir ekipmanda kullanılıyordur. Önce ekipmanları taşıyın veya iade alın; personeli silmek yerine <em>Pasif</em> yapabilirsiniz.</p>
+<p><strong>Telefonu kaybedersem verilerim gider mi?</strong> Ekip veya yedek yoksa evet. Otomatik yedeği açıp bir Drive klasörü seçin ya da ekip kurun.</p>
+<p><strong>Ekipteki bir arkadaşım değişiklik yapamıyor.</strong> Rolü <em>İzleyici</em> olabilir; sahip veya yönetici rolünü <em>Üye</em> yapabilir. İzleyiciler yine de arıza bildirebilir.</p>
+<p><strong>Sipariş önerisinde bir kalem görünmüyor.</strong> Kalemde <strong>en az</strong> miktar tanımlı olmalı; siparişte bekleyen miktar da hesaba katılır.</p>
+<p><strong>Excel'e aktardığım dosyayı muhasebe programım okumuyor.</strong> Programın Excel / CSV içe aktarma ekranında sayfayı (ör. <em>Movements</em>) seçip sütunları bir kez eşleyin; tarihler yyyy-aa-gg, sayılar noktalıdır.</p>
+<p><strong>Destek</strong> Sorularınız için: beydemir.technology@gmail.com</p>
+<a class="top" href="#top">Başa dön ↑</a>
+</main>
+</div>
+</body>
+</html>
