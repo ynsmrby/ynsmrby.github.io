@@ -126,7 +126,7 @@
       <img src="assets/icons/odak.png" alt="Odak icon">
       <div>
         <h2>Odak — Privacy Policy</h2>
-        <p class="meta">Package <code>com.beydemir.odak</code> &middot; Last updated: October 29, 2026</p>
+        <p class="meta">Package <code>com.beydemir.odak</code> &middot; Last updated: December 4, 2026</p>
       </div>
     </div>
   <div class="intro">
@@ -225,6 +225,12 @@
     <li><strong>Choosing a place (map/address):</strong> when you pick a place on the map,
         map tiles are fetched from OpenFreeMap; to resolve the address of the point you
         picked, the coordinate is sent to the OpenStreetMap Nominatim service.</li>
+    <li><strong>Places on notes (Odak Plus, optional):</strong> when you add a place to a note,
+        you choose your current location, a saved place or a point on the map. The App reads
+        your location only at that moment (with your permission), and the place is stored with
+        the note on your device. To show its address, the coordinate is sent to the
+        OpenStreetMap Nominatim service; if you search for an address, your search text is
+        sent there too. Opening the place hands it to the maps app you choose.</li>
     <li><strong>Nearby suggestions (premium, optional):</strong> if you enable this feature
         and ask the coach for nearby places, the relevant coordinate is sent to the
         OpenStreetMap Overpass service to find nearby businesses.</li>
@@ -329,6 +335,31 @@
     from your device settings.
   </p>
 
+  <h4>2.10. Voice summary (Odak Plus, only when you start a recording)</h4>
+  <p>
+    Voice summary turns a meeting, class or conversation that you record into a written note
+    (summary, key points, decisions, to-dos). Odak never records on its own: you start every
+    recording yourself (Notes &gt; Voice summary), after confirming that everyone in the
+    conversation knows they are being recorded.
+  </p>
+  <ul>
+    <li><strong>While recording:</strong> the microphone is used only while the recording
+        runs. So that it keeps going with the screen locked, the App runs a foreground service
+        with an ongoing notification showing the elapsed time and Pause / Stop buttons. A
+        recording stops when you tap Stop, when you delete it, or when the per-recording time
+        limit is reached.</li>
+    <li><strong>What is sent:</strong> the recorded audio, in short parts, is sent over an
+        encrypted connection to Google's Gemini API to be transcribed. If Gemini is not
+        available, it is sent to Groq (Whisper) instead. The resulting transcript, together
+        with the moments you marked, is then sent to Gemini (or Groq as a fallback) to write
+        the summary.</li>
+    <li><strong>What is kept:</strong> each audio part is deleted from your device as soon as
+        it has been transcribed. The transcript and the finished note are stored only on your
+        device, like your other notes. We do not store the audio, the transcript or the
+        summary on any server of our own; Google and Groq handle the data they receive under
+        their own policies (see section 3).</li>
+  </ul>
+
   <h3>3. Third-party services</h3>
   <p>Odak uses the following third-party services. Each is governed by its own privacy policy:</p>
   <ul>
@@ -336,8 +367,8 @@
     <li>Google AdMob (ads, free tier) — policies.google.com/technologies/ads</li>
     <li>Google Drive API (your own encrypted backup) — policies.google.com/privacy</li>
     <li>Google Sign-In (cloud backup authentication) — policies.google.com/privacy</li>
-    <li>Google Gemini API (AI coach/task responses) — ai.google.dev/gemini-api/terms</li>
-    <li>Groq (AI response processing) — groq.com/privacy-policy</li>
+    <li>Google Gemini API (AI coach/task responses, voice summary transcription and summaries) — ai.google.dev/gemini-api/terms</li>
+    <li>Groq (AI response processing; fallback for voice summary transcription and summaries) — groq.com/privacy-policy</li>
     <li>OpenFreeMap (map tiles) — openfreemap.org</li>
     <li>OpenStreetMap Nominatim (address resolution) — openstreetmap.org/copyright</li>
     <li>OpenStreetMap Overpass (nearby place search, premium/optional) — openstreetmap.org/copyright</li>
@@ -347,8 +378,9 @@
   <p>For clarity, Odak does not:</p>
   <ul>
     <li>create a required user account or request an email address/password to use its core features,</li>
-    <li>collect or access your location unless you explicitly enable location-based reminders,</li>
+    <li>collect or access your location unless you explicitly enable location-based reminders or add your location to a note,</li>
     <li>access your contacts beyond the single contact you explicitly pick for a task action,</li>
+    <li>use the microphone except for voice task entry and Voice summary recordings that you start yourself,</li>
     <li>listen to, record, or access the audio of your calls, or read your call history,</li>
     <li>store your payment or card details (handled entirely by Google Play Billing),</li>
     <li>use any analytics or crash-reporting infrastructure of its own.</li>
@@ -369,10 +401,15 @@
     <li><strong>SCHEDULE_EXACT_ALARM / USE_EXACT_ALARM:</strong> Required so reminders fire at the exact time you set.</li>
     <li><strong>RECEIVE_BOOT_COMPLETED:</strong> Required to restore scheduled reminders after your device restarts.</li>
     <li><strong>ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION / ACCESS_BACKGROUND_LOCATION:</strong>
-        Required only for the location-based reminders feature, and only once you enable it
-        (see section 2.3). Not requested or used otherwise.</li>
-    <li><strong>RECORD_AUDIO:</strong> Required for the voice task entry feature; it is only
-        activated when you press the microphone button.</li>
+        Required only for the location-based reminders feature, once you enable it, and for
+        adding your current location to a note (see section 2.3). Not requested or used
+        otherwise.</li>
+    <li><strong>RECORD_AUDIO:</strong> Required for voice task entry and Voice summary; the
+        microphone is only active when you press the microphone button or while a Voice
+        summary recording you started is running (see section 2.10).</li>
+    <li><strong>FOREGROUND_SERVICE / FOREGROUND_SERVICE_MICROPHONE:</strong> Used only while a
+        Voice summary recording is running, so it continues with the screen locked; an ongoing
+        notification is shown for as long as it runs.</li>
     <li><strong>VIBRATE:</strong> Used for haptic feedback.</li>
     <li><strong>USE_FULL_SCREEN_INTENT:</strong> Allows important reminders to be shown as a
         full-screen notification.</li>
@@ -415,7 +452,11 @@
     <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.
   </p>
   <p>
-    Since requests sent to AI Coach are not stored by us, please refer to the relevant
+    Voice summary audio is deleted from your device as soon as it has been transcribed; the
+    transcript and the resulting note stay on your device until you delete them.
+  </p>
+  <p>
+    Since requests sent to AI Coach and Voice summary are not stored by us, please refer to the relevant
     provider's own policy (Google, Groq) regarding how long they process or retain such data
     on their side.
   </p>
@@ -909,14 +950,14 @@
       <img src="assets/icons/permissionwatch.png" alt="Permission Watch icon">
       <div>
         <h2>Permission Watch — Privacy Policy</h2>
-        <p class="meta">Package <code>com.beydemirTechnology.permissionwatch</code> &middot; Last updated: November 27, 2026</p>
+        <p class="meta">Package <code>com.beydemirTechnology.permissionwatch</code> &middot; Last updated: December 4, 2026</p>
       </div>
     </div>
 
     <p class="intro">This Privacy Policy explains how Beydemir Technology ("we", "us") handles information in connection with <strong>Permission Watch</strong> (the "App"), an Android app that shows which permissions and special access your installed apps hold, what changed over time and which known SDKs they include. All of this analysis happens on your phone.</p>
 
     <h3>Summary</h3>
-    <p>Your installed-app list, permission data, scan results, history and reports never leave your phone unless you share a report yourself. We have no account system and no analytics. The free version shows ads from Google AdMob, which may use your device's advertising ID according to your ad privacy choices; Permission Watch Pro removes all ads. We never sell data.</p>
+    <p>Your installed-app list, permission data, scan results, history and reports never leave your phone unless you share a report yourself. We have no account system and no analytics. Permission Watch is free and shows ads from Google AdMob, which may use your device's advertising ID according to your ad privacy choices. We never sell data.</p>
 
     <h3>1. What the App reads on your phone</h3>
     <ul>
@@ -928,30 +969,28 @@
 
     <h3>2. What is stored, and where</h3>
     <ul>
-      <li>The latest scan results, the history of detected changes, saved PDF reports, your settings and whether Pro is active are stored only in the App's private storage on your phone.</li>
+      <li>The latest scan results, the history of detected changes, saved PDF reports and your settings are stored only in the App's private storage on your phone.</li>
       <li>Android cloud backup is turned off for the App. You can delete the history or all data in <em>Settings › Data</em>; uninstalling the App deletes everything.</li>
       <li>If the App crashes, a technical crash report (versions, device model and the error) is kept on the phone. It is shared only if you tap "Share report", with the app you choose.</li>
     </ul>
 
-    <h3>3. Advertising (free version)</h3>
-    <p>The free version shows a banner and occasional full-screen ads served by <strong>Google AdMob</strong> (Google Mobile Ads SDK). To show ads, measure them and prevent fraud, Google may collect and use information such as your device's advertising ID, IP address, device and app information and how you interact with ads. This is done by Google under its own policies: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a> and <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from apps that use its services</a>.</p>
+    <h3>3. Advertising</h3>
+    <p>Permission Watch is free for everyone and is supported by ads: banner, native, full-screen (interstitial), app-open and optional rewarded video ads served by <strong>Google AdMob</strong> (Google Mobile Ads SDK). To show ads, measure them and prevent fraud, Google may collect and use information such as your device's advertising ID, IP address, device and app information and how you interact with ads. This is done by Google under its own policies: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a> and <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from apps that use its services</a>.</p>
     <ul>
       <li>In the European Economic Area, the UK, Switzerland and wherever the law requires it, you are asked for consent through Google's consent message before personalised ads are shown. You can change your choice at any time in <em>Settings › Ad privacy choices</em>.</li>
       <li>You can reset or delete your advertising ID in Android settings (<em>Settings › Privacy › Ads</em> or <em>Settings › Google › Ads</em>).</li>
       <li>Permission Watch never gives the ad SDK your installed-app list, scan results or history.</li>
-      <li>With Permission Watch Pro the ad SDK is not started and no ads are shown.</li>
     </ul>
 
-    <h3>4. Purchases</h3>
-    <p>Permission Watch Pro is a one-time purchase sold through Google Play under Google's privacy policy; we never receive your payment details. The App checks Google Play's signature on the purchase on your phone and stores only whether Pro is active. The Google Play Billing library may send diagnostic information to Google under Google's privacy policy.</p>
+    <h3>4. Rewarded ads</h3>
+    <p>The App has no in-app purchases. In <em>Settings</em> you can choose to watch a rewarded video ad; in return the App shows no ads for one hour. The App stores only the time when that hour ends, on your phone.</p>
 
     <h3>5. Permissions used</h3>
     <ul>
       <li><strong>Query all packages:</strong> to list installed apps and their permissions (core function).</li>
-      <li><strong>Notifications:</strong> only if you turn on Privacy Radar (Pro), to tell you about the changes you chose.</li>
+      <li><strong>Notifications:</strong> only if you turn on Privacy Radar, to tell you about the changes you chose.</li>
       <li><strong>Run at startup and wake lock:</strong> used by Android's WorkManager for Privacy Radar's periodic checks.</li>
-      <li><strong>Internet, network state and advertising ID:</strong> used by Google Mobile Ads in the free version.</li>
-      <li><strong>Google Play billing:</strong> to buy Permission Watch Pro.</li>
+      <li><strong>Internet, network state and advertising ID:</strong> used by Google Mobile Ads.</li>
     </ul>
     <p>The App does not request location, contacts, camera, microphone, SMS or storage permissions, and it never changes other apps' permissions — it only opens the relevant Android settings screen so you can.</p>
 
@@ -959,7 +998,7 @@
     <p>Permission Watch describes what apps are <em>allowed</em> to access. It does not monitor what apps actually do, does not inspect network traffic, and never labels an app as malicious because of its permissions. Finding an SDK in an app is not proof of tracking.</p>
 
     <h3>7. Data sharing and sale</h3>
-    <p>We do not collect your personal data on our servers, we do not sell data, and we do not share your scan data with anyone. The only third party involved is Google, as the provider of ads (free version) and Google Play billing, acting under its own policies.</p>
+    <p>We do not collect your personal data on our servers, we do not sell data, and we do not share your scan data with anyone. The only third party involved is Google, as the provider of ads, acting under its own policies.</p>
 
     <h3>8. Your rights</h3>
     <p>Depending on where you live (for example under the GDPR or Turkey's KVKK), you may have rights to access, delete or object to the processing of personal data. Data kept by the App is on your phone and fully under your control. For data processed by Google for ads, use your ad privacy choices and Google's tools. For anything else, contact us.</p>
